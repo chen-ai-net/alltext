@@ -156,6 +156,18 @@ for (const file of assetFiles) {
 // Also place favicon.ico at root (/favicon.ico) for universal browser discovery
 fs.copyFileSync(path.join(ROOT, 'src', 'assets', 'favicon.ico'), path.join(DIST, 'favicon.ico'));
 
+// Copy sliced client logo PNGs (src/assets/clients -> dist/assets/clients)
+const clientsSrcDir = path.join(ROOT, 'src', 'assets', 'clients');
+if (fs.existsSync(clientsSrcDir)) {
+  const clientsDestDir = path.join(DIST, 'assets', 'clients');
+  fs.mkdirSync(clientsDestDir, { recursive: true });
+  for (const file of fs.readdirSync(clientsSrcDir)) {
+    if (file.endsWith('.png')) {
+      fs.copyFileSync(path.join(clientsSrcDir, file), path.join(clientsDestDir, file));
+    }
+  }
+}
+
 // Write demo downloadable Company Profile PDF
 writeDistFile('assets/AllText-Company-Profile.pdf', buildDemoCompanyProfilePdf());
 

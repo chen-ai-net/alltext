@@ -310,8 +310,37 @@ export function renderClientsPage(data) {
     </div>
   </section>
 
-  <!-- Client Sectors -->
+  <!-- Client Logos Grid (24 Major Institutions — Mobile-First 2/3/4/6 Grid) -->
   <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>${escapeHtml(p.logosTitle)}</h2>
+        <p class="lead">${escapeHtml(p.logosLead)}</p>
+      </div>
+      <ul class="client-logos-grid" aria-label="${escapeHtml(p.logosTitle)}">
+        ${p.clientLogos
+          .map(
+            (logo) => `<li class="client-logo-card">
+          <div class="client-logo-card__img-wrap">
+            <img
+              src="/assets/clients/${logo.slug}.png"
+              width="160"
+              height="84"
+              loading="lazy"
+              decoding="async"
+              alt="${escapeHtml(data.lang === 'he' ? `לוגו ${logo.name}` : `${logo.name} logo`)}"
+            >
+          </div>
+          <span class="client-logo-card__name">${escapeHtml(logo.name)}</span>
+        </li>`
+          )
+          .join('\n        ')}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Client Sectors -->
+  <section class="section section--alt">
     <div class="container">
       <div class="section-header">
         <h2>${escapeHtml(p.sectorsTitle)}</h2>
@@ -332,7 +361,7 @@ export function renderClientsPage(data) {
   </section>
 
   <!-- Selected Projects -->
-  <section class="section section--alt">
+  <section class="section">
     <div class="container">
       <div class="section-header">
         <h2>${escapeHtml(p.projectsTitle)}</h2>
@@ -353,7 +382,7 @@ export function renderClientsPage(data) {
   </section>
 
   <!-- Public Sector & Procurement Dossier + Dedicated Tender Contact -->
-  <section class="section" id="public-sector">
+  <section class="section section--alt" id="public-sector">
     <div class="container">
       <div class="dossier-box">
         <span class="eyebrow">${escapeHtml(p.dossier.eyebrow)}</span>

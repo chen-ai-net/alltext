@@ -248,7 +248,7 @@
 
   // 5b. Cursor-Following Spotlight on Interactive Surfaces
   const spotlightNodes = document.querySelectorAll(
-    '.card, .service-block, .client-badge, .timeline__item, .dossier-box, .form-card'
+    '.card, .service-block, .client-badge, .client-logo-card, .timeline__item, .dossier-box, .form-card'
   );
   if (window.matchMedia('(pointer: fine)').matches) {
     spotlightNodes.forEach((el) => {
@@ -282,7 +282,7 @@
   // 5c. Scroll-Triggered Staggered Reveal & Live Stat Number Counters
   if ('IntersectionObserver' in window && !prefersReducedMotion()) {
     const revealTargets = document.querySelectorAll(
-      '.section-header, .card, .service-block, .client-badge, .timeline__item, .faq-item, .dossier-box, .cta-banner, .contact-list__item, .form-card, .map-card'
+      '.section-header, .card, .service-block, .client-badge, .client-logo-card, .timeline__item, .faq-item, .dossier-box, .cta-banner, .contact-list__item, .form-card, .map-card'
     );
 
     revealTargets.forEach((el, index) => {
