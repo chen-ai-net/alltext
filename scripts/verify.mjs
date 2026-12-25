@@ -1,0 +1,179 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DIST = path.resolve(__dirname, '..', 'dist');
+
+function walkHtmlFiles(dir, acc = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkHtmlFiles(full, acc);
+    } else if (entry.name.endsWith('.html')) {
+      acc.push(full);
+    }
+  }
+  return acc;
+}
+
+const errors = [];
+const htmlFiles = walkHtmlFiles(DIST);
+
+if (htmlFiles.length !== 15) {
+  errors.push(`Expected 15 HTML files (7 HE + 7 EN + 404), found ${htmlFiles.length}`);
+}
+
+const titles = new Set();
+const descriptions = new Set();
+
+for (const file of htmlFiles) {
+  const rel = path.relative(DIST, file);
+  const html = fs.readFileSync(file, 'utf8');
+
+  // 1. Check lang and dir attributes
+  const isEn = rel.startsWith('en/');
+  const expectedLang = isEn ? 'en' : 'he';
+  const expectedDir = isEn ? 'ltr' : 'rtl';
+  if (!html.includes(`<html lang="${expectedLang}" dir="${expectedDir}">`)) {
+    errors.push(`[${rel}] Missing or invalid <html lang="${expectedLang}" dir="${expectedDir}">`);
+  }
+
+  // 2. Check unique title & description
+  const titleMatch = html.match(/<title>([^<]+)<\/title>/);
+  if (!titleMatch || !titleMatch[1].trim()) {
+    errors.push(`[${rel}] Missing <title>`);
+  } else {
+    if (titles.has(titleMatch[1])) {
+      errors.push(`[${rel}] Duplicate <title>: ${titleMatch[1]}`);
+    }
+    titles.add(titleMatch[1]);
+  }
+
+  const descMatch = html.match(/<meta name="description" content="([^"]+)">/);
+  if (!descMatch || !descMatch[1].trim()) {
+    errors.push(`[${rel}] Missing meta description`);
+  } else {
+    if (descriptions.has(descMatch[1])) {
+      errors.push(`[${rel}] Duplicate meta description`);
+    }
+    descriptions.add(descMatch[1]);
+  }
+
+  // 3. Single H1 & Sequential Heading Hierarchy
+  const headings = [...html.matchAll(/<h([1-6])\b[^>]*>/gi)].map((m) => Number(m[1]));
+  const h1Count = headings.filter((h) => h === 1).length;
+  if (h1Count !== 1) {
+    errors.push(`[${rel}] Expected exactly 1 <h1>, found ${h1Count}`);
+  }
+  for (let i = 1; i < headings.length; i++) {
+    if (headings[i] - headings[i - 1] > 1) {
+      errors.push(`[${rel}] Skipped heading level from h${headings[i - 1]} to h${headings[i]}`);
+    }
+  }
+
+  // 4. Alt text on every <img>
+  const imgTags = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
+  for (const img of imgTags) {
+    const altMatch = img.match(/\balt="([^"]+)"/);
+    if (!altMatch || !altMatch[1].trim()) {
+      errors.push(`[${rel}] Image missing descriptive alt text: ${img}`);
+    }
+  }
+
+  // 5. Form inputs have explicit <label for="...">
+  const formControls = [...html.matchAll(/<(?:input|textarea|select)\b[^>]*\bid="([^"]+)"[^>]*>/gi)];
+  for (const ctrl of formControls) {
+    const id = ctrl[1];
+    if (!html.includes(`for="${id}"`)) {
+      errors.push(`[${rel}] Form control #${id} missing <label for="${id}">`);
+    }
+  }
+
+  // 6. Forbidden vague link texts
+  if (/לחצו כאן|הקליקו כאן|>click here<|>here</i.test(html)) {
+    errors.push(`[${rel}] Contains non-descriptive link text ("לחצו כאן" / "click here")`);
+  }
+
+  // 7. JSON-LD Schema validity
+  const jsonLdMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  if (!jsonLdMatch) {
+    errors.push(`[${rel}] Missing Schema.org JSON-LD`);
+  } else {
+    try {
+      const parsed = JSON.parse(jsonLdMatch[1]);
+      if (!parsed['@graph'] || parsed['@graph'].length < 2) {
+        errors.push(`[${rel}] JSON-LD @graph incomplete`);
+      }
+    } catch (err) {
+      errors.push(`[${rel}] Invalid JSON-LD: ${err.message}`);
+    }
+  }
+
+  // 8.5 Verify logo1.png, favicons, and accessibility toolbar presence on every page
+  if (!html.includes('src="/assets/logo1.png"')) {
+    errors.push(`[${rel}] Missing /assets/logo1.png logo image`);
+  }
+  if (!html.includes('href="/favicon.ico"') || !html.includes('href="/assets/favicon.svg"')) {
+    errors.push(`[${rel}] Missing favicon <link> tags`);
+  }
+  if (!html.includes('data-a11y-widget') || !html.includes('id="a11y-panel"')) {
+    errors.push(`[${rel}] Missing Accessibility Toolbar widget`);
+  }
+
+  // 8. Internal links & anchors verification
+  const hrefs = [...html.matchAll(/\b(?:href|src)="(\/[^"]*)"/g)].map((m) => m[1]);
+  for (const href of hrefs) {
+    const [rawPath, anchor] = href.split('#');
+    let targetFile;
+    if (rawPath.endsWith('/')) {
+      targetFile = path.join(DIST, rawPath.slice(1), 'index.html');
+    } else {
+      targetFile = path.join(DIST, rawPath.slice(1));
+    }
+    if (!fs.existsSync(targetFile)) {
+      errors.push(`[${rel}] Broken internal reference: ${href} -> ${targetFile}`);
+    } else if (anchor && targetFile.endsWith('.html')) {
+      const targetHtml = fs.readFileSync(targetFile, 'utf8');
+      if (!targetHtml.includes(`id="${anchor}"`)) {
+        errors.push(`[${rel}] Missing target anchor #${anchor} in ${rawPath}`);
+      }
+    }
+  }
+}
+
+// 9. Verify required SEO & AI artifacts
+const requiredArtifacts = [
+  'sitemap.xml',
+  'robots.txt',
+  'llms.txt',
+  '_redirects',
+  '.htaccess',
+  'favicon.ico',
+  'assets/logo1.png',
+  'assets/favicon.svg',
+  'assets/favicon-16x16.png',
+  'assets/favicon-32x32.png',
+  'assets/apple-touch-icon.png',
+  'assets/AllText-Company-Profile.pdf',
+  'assets/styles.css',
+  'assets/main.js',
+  'assets/hero-language-grid.svg',
+  'assets/og-share.svg'
+];
+
+for (const art of requiredArtifacts) {
+  const full = path.join(DIST, art);
+  if (!fs.existsSync(full) || fs.statSync(full).size === 0) {
+    errors.push(`Missing or empty artifact: ${art}`);
+  }
+}
+
+if (errors.length > 0) {
+  console.error('Verification FAILED:\n' + errors.map((e) => ` - ${e}`).join('\n'));
+  process.exit(1);
+} else {
+  console.log(
+    `Verification PASSED: ${htmlFiles.length} HTML pages, ${titles.size} unique titles, valid Schema.org JSON-LD, IS 5568 AA structure, 0 broken links, and all SEO/AI/301 files present.`
+  );
+}

@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="640" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070C18"/>
+      <stop offset="52%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <radialGradient id="orbGold" cx="0.82" cy="0.2" r="0.45">
+      <stop offset="0%" stop-color="#FCB900" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FCB900" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbCyan" cx="0.18" cy="0.8" r="0.48">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldWave" x1="60" y1="230" x2="580" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCB900" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#FFA800" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.9"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <style>
+      .wave-bar {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: eqPulse 2.4s ease-in-out infinite;
+      }
+      .wave-bar.d1 { animation-delay: -0.3s; animation-duration: 2.1s; }
+      .wave-bar.d2 { animation-delay: -0.8s; animation-duration: 2.7s; }
+      .wave-bar.d3 { animation-delay: -1.4s; animation-duration: 1.9s; }
+      .wave-bar.d4 { animation-delay: -1.9s; animation-duration: 2.5s; }
+
+      .orbit-ring {
+        transform-origin: 520px 96px;
+        animation: slowSpin 28s linear infinite;
+      }
+      .orbit-ring-2 {
+        transform-origin: 130px 360px;
+        animation: slowSpinRev 34s linear infinite;
+      }
+      .signal-flow {
+        stroke-dasharray: 10 140;
+        animation: dashFlow 4.2s linear infinite;
+      }
+      .signal-flow-2 {
+        stroke-dasharray: 12 160;
+        animation: dashFlowRev 5s linear infinite;
+      }
+      .float-card-1 {
+        animation: cardFloat 6s ease-in-out infinite;
+      }
+      .float-card-2 {
+        animation: cardFloat 6s ease-in-out -3s infinite;
+      }
+
+      @keyframes eqPulse {
+        0%, 100% { transform: scaleY(0.55); opacity: 0.72; }
+        50% { transform: scaleY(1.12); opacity: 1; }
+      }
+      @keyframes slowSpin {
+        to { transform: rotate(360deg); }
+      }
+      @keyframes slowSpinRev {
+        to { transform: rotate(-360deg); }
+      }
+      @keyframes dashFlow {
+        from { stroke-dashoffset: 150; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes dashFlowRev {
+        from { stroke-dashoffset: 0; }
+        to { stroke-dashoffset: 172; }
+      }
+      @keyframes cardFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .wave-bar, .orbit-ring, .orbit-ring-2, .signal-flow, .signal-flow-2, .float-card-1, .float-card-2 {
+          animation: none !important;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- Background Card + Ambient Aurora Orbs -->
+  <rect width="640" height="460" rx="18" fill="url(#bgGrad)"/>
+  <rect width="640" height="460" rx="18" fill="url(#orbGold)"/>
+  <rect width="640" height="460" rx="18" fill="url(#orbCyan)"/>
+  <rect width="640" height="460" rx="18" fill="url(#grid)"/>
+
+  <!-- Rotating Precision Radar Rings -->
+  <circle class="orbit-ring" cx="520" cy="96" r="92" stroke="#FCB900" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle class="orbit-ring-2" cx="130" cy="360" r="80" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <!-- Neural Language Bridge Paths + Glowing Signal Pulses -->
+  <path d="M140 120 C 260 65, 390 165, 515 100" stroke="#94A3B8" stroke-opacity="0.25" stroke-width="1.5"/>
+  <path class="signal-flow" d="M140 120 C 260 65, 390 165, 515 100" stroke="#FCB900" stroke-width="2.5" stroke-linecap="round"/>
+
+  <path d="M125 350 C 250 300, 390 390, 515 320" stroke="#94A3B8" stroke-opacity="0.25" stroke-width="1.5"/>
+  <path class="signal-flow-2" d="M125 350 C 250 300, 390 390, 515 320" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Floating Multilingual Cards -->
+  <g class="float-card-1">
+    <g transform="translate(48, 50)">
+      <rect width="204" height="94" rx="14" fill="#1E293B" fill-opacity="0.9" stroke="#475569" stroke-width="1.5"/>
+      <rect x="16" y="16" width="44" height="22" rx="6" fill="#FFA800"/>
+      <text x="38" y="31" text-anchor="middle" fill="#0F172A" font-family="Arial, sans-serif" font-weight="800" font-size="12">עב</text>
+      <text x="186" y="32" text-anchor="end" fill="#F8FAFC" font-family="Arial, sans-serif" font-weight="700" font-size="14">שירותי תרגום רשמיים</text>
+      <rect x="56" y="52" width="130" height="7" rx="3.5" fill="#64748B"/>
+      <rect x="88" y="67" width="98" height="7" rx="3.5" fill="#334155"/>
+    </g>
+  </g>
+
+  <g class="float-card-2">
+    <g transform="translate(388, 50)">
+      <rect width="204" height="94" rx="14" fill="#1E293B" fill-opacity="0.9" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5"/>
+      <rect x="16" y="16" width="44" height="22" rx="6" fill="#38BDF8" fill-opacity="0.2" stroke="#38BDF8"/>
+      <text x="38" y="31" text-anchor="middle" fill="#E0F2FE" font-family="Arial, sans-serif" font-weight="800" font-size="12">EN</text>
+      <text x="70" y="31" fill="#F8FAFC" font-family="Arial, sans-serif" font-weight="700" font-size="13">Certified Translation</text>
+      <rect x="16" y="52" width="142" height="7" rx="3.5" fill="#64748B"/>
+      <rect x="16" y="67" width="104" height="7" rx="3.5" fill="#334155"/>
+    </g>
+  </g>
+
+  <!-- Central Live Simultaneous Interpreting Soundwave -->
+  <g transform="translate(0, 10)">
+    <line x1="56" y1="224" x2="584" y2="224" stroke="#334155" stroke-width="1.5"/>
+    <g stroke="url(#goldWave)" stroke-width="5.5" stroke-linecap="round">
+      <line class="wave-bar d1" x1="96" y1="208" x2="96" y2="240"/>
+      <line class="wave-bar d3" x1="120" y1="192" x2="120" y2="256"/>
+      <line class="wave-bar d2" x1="144" y1="174" x2="144" y2="274"/>
+      <line class="wave-bar d4" x1="168" y1="198" x2="168" y2="250"/>
+      <line class="wave-bar d1" x1="192" y1="162" x2="192" y2="286"/>
+      <line class="wave-bar d3" x1="216" y1="184" x2="216" y2="264"/>
+      <line class="wave-bar d2" x1="240" y1="148" x2="240" y2="300"/>
+      <line class="wave-bar d4" x1="264" y1="178" x2="264" y2="270"/>
+      <line class="wave-bar d1" x1="288" y1="194" x2="288" y2="254"/>
+      <line class="wave-bar d3" x1="320" y1="138" x2="320" y2="310"/>
+      <line class="wave-bar d2" x1="352" y1="188" x2="352" y2="260"/>
+      <line class="wave-bar d4" x1="376" y1="166" x2="376" y2="282"/>
+      <line class="wave-bar d1" x1="400" y1="152" x2="400" y2="296"/>
+      <line class="wave-bar d3" x1="424" y1="182" x2="424" y2="266"/>
+      <line class="wave-bar d2" x1="448" y1="164" x2="448" y2="284"/>
+      <line class="wave-bar d4" x1="472" y1="192" x2="472" y2="256"/>
+      <line class="wave-bar d1" x1="496" y1="178" x2="496" y2="270"/>
+      <line class="wave-bar d3" x1="520" y1="198" x2="520" y2="250"/>
+      <line class="wave-bar d2" x1="544" y1="208" x2="544" y2="240"/>
+    </g>
+  </g>
+
+  <!-- Bottom Glass Status Bar -->
+  <g transform="translate(48, 344)">
+    <rect width="544" height="70" rx="14" fill="#0B1220" fill-opacity="0.86" stroke="#334155" stroke-width="1.5"/>
+    <circle cx="36" cy="35" r="16" fill="#FFA800" fill-opacity="0.2" stroke="#FFA800" stroke-width="1.8"/>
+    <path d="M29 35.5L34 40.5L43 30.5" stroke="#FFA800" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="66" y="30" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="700" font-size="14">AllText · Est. 2006 · 40+ Global Languages</text>
+    <text x="66" y="51" fill="#94A3B8" font-family="Arial, sans-serif" font-size="12.5">עברית · English · العربية · Русский · Français · Español · Deutsch · 中文</text>
+  </g>
+</svg>
