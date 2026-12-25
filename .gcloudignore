@@ -1,0 +1,9 @@
+.git
+.gitignore
+.DS_Store
+node_modules
+dist
+npm-debug.log*
+logo.png
+logo1.png
+logos-forsitealltext.jpg

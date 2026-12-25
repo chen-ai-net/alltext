@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import { contentHe } from '../src/data/content-he.mjs';
 import { contentEn } from '../src/data/content-en.mjs';
+import { legacyRedirects } from '../src/data/redirects.mjs';
 import { renderLayout } from '../src/templates/layout.mjs';
 import {
   renderHomePage,
@@ -364,43 +365,7 @@ const llmsTxt = `# AllText (אולטקסט שירותי משרד מתקדמים 
 `;
 writeDistFile('llms.txt', llmsTxt);
 
-// 301 Redirect Mapping from legacy alltext.co.il URLs (~22 legacy service/blog/info slugs)
-const legacyRedirects = [
-  // Legacy main pages
-  ['/אודות', '/about/'],
-  ['/אודות-אולטקסט', '/about/'],
-  ['/about-us', '/en/about/'],
-  ['/לקוחות', '/clients/'],
-  ['/לקוחותינו', '/clients/'],
-  ['/צור-קשר', '/contact/'],
-  ['/contact-us', '/en/contact/'],
-  // Legacy individual service pages -> consolidated /services/ with section anchors
-  ['/שירותי-תרגום', '/services/#translation-editing'],
-  ['/תרגום-מסמכים', '/services/#translation-editing'],
-  ['/תרגום-משפטי', '/services/#translation-editing'],
-  ['/תרגום-נוטריוני', '/services/#translation-editing'],
-  ['/תרגום-לאנגלית', '/services/#translation-editing'],
-  ['/תרגום-לרוסית', '/services/#translation-editing'],
-  ['/תרגום-לספרדית', '/services/#translation-editing'],
-  ['/תרגום-קורות-חיים', '/services/#translation-editing'],
-  ['/תרגום-אתרים', '/services/#translation-editing'],
-  ['/מתורגמנות', '/services/#interpreting'],
-  ['/תרגום-סימולטני', '/services/#interpreting'],
-  ['/תרגום-טלפוני', '/services/#interpreting'],
-  ['/תמלול', '/services/#recording-transcription'],
-  ['/תמלול-הקלטות', '/services/#recording-transcription'],
-  ['/שירותי-קלדנות', '/services/#recording-transcription'],
-  ['/הקלטת-דיונים', '/services/#recording-transcription'],
-  ['/כתוביות-ודיבוב', '/services/#subtitling-dubbing'],
-  ['/ייעוץ-בכתיבת-מכרזים', '/services/#tender-consulting'],
-  ['/מענה-אנושי-לעסקים', '/services/#additional-services'],
-  ['/תרגום-לשפת-הסימנים', '/services/#additional-services'],
-  // Legacy blog / articles category -> /services/
-  ['/blog', '/services/'],
-  ['/בלוג', '/services/'],
-  ['/מאמרים', '/services/']
-];
-
+// 301 Redirect Mapping imported from src/data/redirects.mjs
 const netlifyRedirects =
   '# AllText Legacy URL 301 Redirects (Cloudflare Pages / Netlify format)\n' +
   legacyRedirects.map(([from, to]) => `${from} ${to} 301\n${from}/ ${to} 301`).join('\n') +

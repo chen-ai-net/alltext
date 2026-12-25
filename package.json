@@ -1,11 +1,16 @@
 {
   "name": "alltext-website",
   "version": "1.0.0",
-  "description": "Modern bilingual (HE/EN) accessible static website for AllText (alltext.co.il)",
+  "description": "Modern bilingual (HE/EN) accessible website for AllText (alltext.co.il)",
   "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "gcp-build": "npm run build",
     "verify": "node scripts/verify.mjs",
-    "preview": "python3 -m http.server 4321 --directory dist"
+    "start": "node server.mjs",
+    "preview": "node server.mjs"
   }
 }

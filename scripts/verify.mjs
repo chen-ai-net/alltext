@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
+import { createRequestHandler } from '../server.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.resolve(__dirname, '..', 'dist');
@@ -167,6 +169,65 @@ for (const art of requiredArtifacts) {
   if (!fs.existsSync(full) || fs.statSync(full).size === 0) {
     errors.push(`Missing or empty artifact: ${art}`);
   }
+}
+
+// 10. Verify Cloud Run production server handler (routes, gzip, 301 redirects, 404, healthz)
+const handleRequest = createRequestHandler();
+function simulateRequest(url, headers = {}) {
+  return new Promise((resolve) => {
+    let statusCode = 200;
+    let resHeaders = {};
+    const chunks = [];
+    const req = { method: 'GET', url, headers };
+    const res = {
+      writeHead(code, hdrs = {}) {
+        statusCode = code;
+        resHeaders = hdrs;
+      },
+      end(body) {
+        if (body) {
+          chunks.push(Buffer.isBuffer(body) ? body : Buffer.from(String(body)));
+        }
+        resolve({ statusCode, headers: resHeaders, body: Buffer.concat(chunks) });
+      }
+    };
+    handleRequest(req, res);
+  });
+}
+
+const healthRes = await simulateRequest('/healthz');
+if (healthRes.statusCode !== 200 || healthRes.body.toString() !== 'ok') {
+  errors.push('Server /healthz check failed');
+}
+
+const homeRes = await simulateRequest('/', { 'accept-encoding': 'gzip' });
+if (homeRes.statusCode !== 200 || homeRes.headers['Content-Encoding'] !== 'gzip') {
+  errors.push('Server Gzip compression on / failed');
+} else {
+  const unzipped = zlib.gunzipSync(homeRes.body).toString('utf8');
+  if (!unzipped.includes('AllText')) {
+    errors.push('Server gzipped homepage content mismatch');
+  }
+}
+
+const slashRedirect = await simulateRequest('/about');
+if (slashRedirect.statusCode !== 301 || slashRedirect.headers.Location !== '/about/') {
+  errors.push('Server canonical trailing-slash 301 redirect failed');
+}
+
+const hebrewLegacy = await simulateRequest('/' + encodeURIComponent('שירותי-תרגום'));
+if (hebrewLegacy.statusCode !== 301 || hebrewLegacy.headers.Location !== '/services/#translation-editing') {
+  errors.push('Server Hebrew legacy 301 redirect failed');
+}
+
+const dotfileBlocked = await simulateRequest('/.htaccess');
+if (dotfileBlocked.statusCode !== 404) {
+  errors.push('Server failed to block /.htaccess dotfile');
+}
+
+const custom404 = await simulateRequest('/non-existent-route');
+if (custom404.statusCode !== 404 || !custom404.body.toString('utf8').includes('404')) {
+  errors.push('Server custom 404 response failed');
 }
 
 if (errors.length > 0) {
