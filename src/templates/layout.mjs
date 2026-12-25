@@ -152,7 +152,7 @@ export function renderLayout({
 <html lang="${data.lang}" dir="${data.dir}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${escapeHtml(pageMeta.metaTitle)}</title>
   <meta name="description" content="${escapeHtml(pageMeta.metaDescription)}">
   ${noIndex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">'}
@@ -216,8 +216,8 @@ export function renderLayout({
     <div class="container utility-bar__inner">
       <span class="utility-badge"><span class="live-pulse" aria-hidden="true"></span> ${icons.shield} ${escapeHtml(data.ui.utilityBadge)}</span>
       <div class="utility-bar__contacts">
-        <a href="${data.contact.phoneHref}">${icons.phone} <span>${escapeHtml(data.contact.phoneDisplay)}</span></a>
-        <a href="mailto:${data.contact.email}">${icons.mail} <span>${escapeHtml(data.contact.email)}</span></a>
+        <a href="${data.contact.phoneHref}">${icons.phone} <span class="ltr-text">${escapeHtml(data.contact.phoneDisplay)}</span></a>
+        <a href="mailto:${data.contact.email}">${icons.mail} <span class="ltr-text">${escapeHtml(data.contact.email)}</span></a>
       </div>
     </div>
   </div>
@@ -264,8 +264,9 @@ export function renderLayout({
         </ul>
       </nav>
       <div class="mobile-menu__actions">
-        <a class="btn btn--gold btn--sm" href="${data.contact.phoneHref}">${icons.phone} ${escapeHtml(data.ui.callShort)}</a>
-        <a class="btn btn--whatsapp btn--sm" href="${data.contact.whatsappHref}" target="_blank" rel="noopener noreferrer">${icons.whatsapp} ${escapeHtml(data.ui.whatsappShort)}</a>
+        <a class="btn btn--gold btn--sm mobile-menu__quote" href="${contactPath}">${escapeHtml(data.ui.contactCta)} ${icons.arrowRight}</a>
+        <a class="btn btn--outline-light btn--sm" href="${data.contact.phoneHref}">${icons.phone} <span>${escapeHtml(data.ui.callShort)}</span></a>
+        <a class="btn btn--whatsapp btn--sm" href="${data.contact.whatsappHref}" target="_blank" rel="noopener noreferrer">${icons.whatsapp} <span>${escapeHtml(data.ui.whatsappShort)}</span></a>
       </div>
     </div>
 
@@ -311,9 +312,9 @@ ${bodyHtml}
         <div>
           <h2>${escapeHtml(data.ui.footerContactTitle)}</h2>
           <ul class="footer-links">
-            <li><a href="${data.contact.phoneHref}">${icons.phone} ${escapeHtml(data.contact.phoneDisplay)}</a></li>
-            <li><a href="${data.contact.whatsappHref}" target="_blank" rel="noopener noreferrer">${icons.whatsapp} ${escapeHtml(data.contact.whatsappDisplay)}</a></li>
-            <li><a href="mailto:${data.contact.email}">${icons.mail} ${escapeHtml(data.contact.email)}</a></li>
+            <li><a href="${data.contact.phoneHref}">${icons.phone} <span class="ltr-text">${escapeHtml(data.contact.phoneDisplay)}</span></a></li>
+            <li><a href="${data.contact.whatsappHref}" target="_blank" rel="noopener noreferrer">${icons.whatsapp} <span>${escapeHtml(data.contact.whatsappDisplay)}</span></a></li>
+            <li><a href="mailto:${data.contact.email}">${icons.mail} <span class="ltr-text">${escapeHtml(data.contact.email)}</span></a></li>
             <li><span>${icons.mapPin} ${escapeHtml(data.contact.address)}</span></li>
           </ul>
         </div>

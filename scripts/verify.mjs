@@ -171,7 +171,10 @@ for (const art of requiredArtifacts) {
   }
 }
 
-// 10. Verify Cloud Run production server handler (routes, gzip, 301 redirects, 404, healthz)
+const stylesCss = fs.readFileSync(path.join(DIST, 'assets', 'styles.css'), 'utf8');
+if (!stylesCss.includes('.btn.header-cta-desktop') || !stylesCss.includes('safe-area-inset-bottom')) {
+  errors.push('Mobile CSS safeguards (.btn.header-cta-desktop / safe-area-inset-bottom) missing in styles.css');
+}
 const handleRequest = createRequestHandler();
 function simulateRequest(url, headers = {}) {
   return new Promise((resolve) => {

@@ -13,8 +13,8 @@ function renderCtaBanner(data, title, text) {
         </div>
         <div class="cta-banner__actions">
           <a class="btn btn--gold" href="${contactPath}">${escapeHtml(data.ui.contactCta)} ${icons.arrowRight}</a>
-          <a class="btn btn--whatsapp" href="${data.contact.whatsappHref}" target="_blank" rel="noopener noreferrer">${icons.whatsapp} ${escapeHtml(data.ui.whatsappCta)}</a>
-          <a class="btn btn--outline-light" href="${data.contact.phoneHref}">${icons.phone} ${escapeHtml(data.contact.phoneDisplay)}</a>
+          <a class="btn btn--whatsapp" href="${data.contact.whatsappHref}" target="_blank" rel="noopener noreferrer">${icons.whatsapp} <span>${escapeHtml(data.ui.whatsappCta)}</span></a>
+          <a class="btn btn--outline-light" href="${data.contact.phoneHref}">${icons.phone} <span class="ltr-text">${escapeHtml(data.contact.phoneDisplay)}</span></a>
         </div>
       </div>
     </div>
@@ -37,8 +37,8 @@ export function renderHomePage(data) {
         <p class="lead">${escapeHtml(p.heroSentence)}</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="${contactPath}">${escapeHtml(data.ui.contactCta)} ${icons.arrowRight}</a>
-          <a class="btn btn--whatsapp" href="${data.contact.whatsappHref}" target="_blank" rel="noopener noreferrer">${icons.whatsapp} ${escapeHtml(data.ui.whatsappCta)}</a>
-          <a class="btn btn--outline" href="${data.contact.phoneHref}">${icons.phone} ${escapeHtml(data.contact.phoneDisplay)}</a>
+          <a class="btn btn--whatsapp" href="${data.contact.whatsappHref}" target="_blank" rel="noopener noreferrer">${icons.whatsapp} <span>${escapeHtml(data.ui.whatsappCta)}</span></a>
+          <a class="btn btn--outline" href="${data.contact.phoneHref}">${icons.phone} <span class="ltr-text">${escapeHtml(data.contact.phoneDisplay)}</span></a>
         </div>
         <div class="hero__trust-note">
           ${p.heroTrust
@@ -382,9 +382,9 @@ export function renderClientsPage(data) {
 
         <h3>${escapeHtml(p.dossier.tenderContactTitle)}</h3>
         <p><strong>${escapeHtml(p.dossier.tenderContactRole)}</strong> — ${escapeHtml(p.dossier.tenderContactNote)}</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
-          <a class="btn btn--outline" href="${data.contact.phoneHref}">${icons.phone} ${escapeHtml(data.contact.phoneDisplay)}</a>
-          <a class="btn btn--outline" href="mailto:${data.contact.email}">${icons.mail} ${escapeHtml(data.contact.email)}</a>
+        <div class="dossier-actions">
+          <a class="btn btn--outline" href="${data.contact.phoneHref}">${icons.phone} <span class="ltr-text">${escapeHtml(data.contact.phoneDisplay)}</span></a>
+          <a class="btn btn--outline" href="mailto:${data.contact.email}">${icons.mail} <span class="ltr-text">${escapeHtml(data.contact.email)}</span></a>
         </div>
       </div>
     </div>
