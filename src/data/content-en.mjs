@@ -131,18 +131,40 @@ export const contentEn = {
         'AllText (Tel Aviv, est. 2006) provides document translation, simultaneous interpreting, recording, transcription, typing, and accessibility for public-sector bodies and global enterprises.',
       eyebrow: 'AllText Advanced Office Services Ltd. · Tel Aviv · Est. 2006',
       h1: 'Document Translation, Interpreting, Recording, Transcription, Typing & Accessibility',
+      h1Lead: 'Document Translation, Interpreting,',
+      h1Accent: 'Recording, Transcription, Typing & Accessibility',
       heroSentence:
         'AllText is an established Israeli language and accessibility partner serving government ministries, law firms, and international organizations in 40+ languages with uncompromising accuracy and confidentiality.',
       heroPillars: [
-        { label: 'Document Translation', anchor: 'translation-editing' },
-        { label: 'Interpreting', anchor: 'interpreting' },
-        { label: 'Recording, Transcription & Typing', anchor: 'recording-transcription' },
-        { label: 'Accessibility & Sign Language', anchor: 'additional-services' }
+        {
+          icon: 'translation',
+          label: 'Document Translation',
+          sub: 'Legal, notarized, corporate & technical',
+          anchor: 'translation-editing'
+        },
+        {
+          icon: 'interpreting',
+          label: 'Interpreting',
+          sub: 'Simultaneous, consecutive & 24/7 remote',
+          anchor: 'interpreting'
+        },
+        {
+          icon: 'transcription',
+          label: 'Recording, Transcription & Typing',
+          sub: 'Official protocols, hearings & meetings',
+          anchor: 'recording-transcription'
+        },
+        {
+          icon: 'additional',
+          label: 'Accessibility & Sign Language',
+          sub: 'Accessible captions & event interpreting',
+          anchor: 'additional-services'
+        }
       ],
       heroAlt:
         'Diverse joined hands symbolizing human connection, multicultural collaboration, and global language accessibility at AllText',
-      heroVisualBadge: '40+ Languages · Est. 2006',
-      heroVisualCaption: 'Connecting people, languages, and organizations worldwide',
+      heroVisualBadge: '40+ Languages',
+      heroVisualCaption: 'Human & Professional Bridge',
       heroTrust: [
         'Israeli Co. Reg. 514503713',
         'Proven Government Supplier',
@@ -208,7 +230,13 @@ export const contentEn = {
       h1: 'An Established Israeli Language Partner for Government & Global Business',
       lead: 'Operating since 2006 from Tel Aviv, AllText delivers institutional-grade translation, interpreting, recording, and transcription services to Israeli public bodies and international clients.',
       storyTitle: 'Our Story',
-      storyImageAlt: 'Diverse hands joined together representing AllText multilingual teamwork and cross-cultural communication',
+      storyCardEyebrow: 'Institutional Track Record',
+      storyCardTitle: 'Two Decades of Linguistic Precision & Public Trust',
+      storyHighlights: [
+        { label: 'Vetted Government Supplier', text: 'Selected in Israeli Accountant General tenders and trusted by ministries & courts.' },
+        { label: 'Dual-Stage Editorial QA', text: 'Native subject-matter linguists paired with meticulous editorial review.' },
+        { label: '24/7 Responsive Coordination', text: 'Dedicated project managers in Tel Aviv supporting urgent global timelines.' }
+      ],
       storyParagraphs: [
         'AllText began operations in 2006 and incorporated in 2010 as AllText Advanced Office Services Ltd. (Company Registration No. 514503713) with a clear mission: providing organizations in Israel and abroad with dependable, high-precision language and documentation services.',
         'Over nearly two decades, we have built a vetted network of native-speaking translators, editors, simultaneous interpreters, and legal transcriptionists specializing in law, government regulation, defense, medicine, engineering, finance, and academia.',

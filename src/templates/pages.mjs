@@ -28,40 +28,63 @@ export function renderHomePage(data) {
   const contactPath = data.lang === 'he' ? '/contact/' : '/en/contact/';
 
   return `
-  <!-- 1. Hero (Light Surface + Core Service Pillars + AllText Diverse Hands Photo) -->
-  <section class="hero">
-    <div class="container hero__grid">
-      <div>
+  <!-- 1. Editorial Panoramic Hero (Centered Typography + Full-Width Art-Directed Hands Stage + Overlapping Service Dock) -->
+  <section class="hero hero--panoramic">
+    <div class="container">
+      <div class="hero__intro">
         <span class="eyebrow">${escapeHtml(p.eyebrow)}</span>
-        <h1>${escapeHtml(p.h1)}</h1>
-        <p class="lead">${escapeHtml(p.heroSentence)}</p>
-        <ul class="hero__pillars" aria-label="${data.lang === 'he' ? 'תחומי שירות מרכזיים' : 'Core service pillars'}">
-          ${p.heroPillars
-            .map(
-              (pil) =>
-                `<li><a class="hero__pillar-pill" href="${servicesPath}#${pil.anchor}">${escapeHtml(pil.label)}</a></li>`
-            )
-            .join('\n          ')}
-        </ul>
-        <div class="hero__actions">
+        <h1>
+          <span class="hero__h1-lead">${escapeHtml(p.h1Lead)}</span>
+          <span class="hero__h1-accent">${escapeHtml(p.h1Accent)}</span>
+        </h1>
+        <p class="lead hero__lead">${escapeHtml(p.heroSentence)}</p>
+        <div class="hero__actions hero__actions--center">
           <a class="btn btn--primary" href="${contactPath}">${escapeHtml(data.ui.contactCta)} ${icons.arrowRight}</a>
           <a class="btn btn--whatsapp" href="${data.contact.whatsappHref}" target="_blank" rel="noopener noreferrer">${icons.whatsapp} <span>${escapeHtml(data.ui.whatsappCta)}</span></a>
           <a class="btn btn--outline" href="${data.contact.phoneHref}">${icons.phone} <span class="ltr-text">${escapeHtml(data.contact.phoneDisplay)}</span></a>
         </div>
-        <div class="hero__trust-note">
+        <div class="hero__trust-note hero__trust-note--center">
           ${p.heroTrust
             .map((t) => `<span class="hero__trust-item">${icons.check} ${escapeHtml(t)}</span>`)
             .join('\n          ')}
         </div>
       </div>
-      <div class="hero__visual">
-        <div class="hero__visual-frame">
-          <img src="/assets/hands.jpg" width="2000" height="696" fetchpriority="high" decoding="async" alt="${escapeHtml(p.heroAlt)}">
+
+      <!-- Art-Directed Panoramic Diverse Hands Showcase + Overlapping 4-Pillar Service Dock -->
+      <div class="hero-showcase">
+        <div class="hero-showcase__frame">
+          <img
+            class="hero-showcase__img"
+            src="/assets/hands.jpg"
+            width="2000"
+            height="696"
+            fetchpriority="high"
+            decoding="sync"
+            alt="${escapeHtml(p.heroAlt)}"
+          >
+          <div class="hero-showcase__glaze" aria-hidden="true"></div>
+          <div class="hero-showcase__badge">
+            <span class="hero-showcase__badge-dot" aria-hidden="true"></span>
+            <strong>${escapeHtml(p.heroVisualBadge)}</strong>
+            <span class="hero-showcase__badge-sep" aria-hidden="true">·</span>
+            <span>${escapeHtml(p.heroVisualCaption)}</span>
+          </div>
         </div>
-        <div class="hero__visual-caption">
-          <span class="hero__visual-badge">${escapeHtml(p.heroVisualBadge)}</span>
-          <span class="hero__visual-text">${escapeHtml(p.heroVisualCaption)}</span>
-        </div>
+
+        <nav class="hero-dock" aria-label="${data.lang === 'he' ? 'תחומי שירות מרכזיים' : 'Core service pillars'}">
+          ${p.heroPillars
+            .map(
+              (pil) => `<a class="hero-dock__card spotlight-surface" href="${servicesPath}#${pil.anchor}">
+            <span class="hero-dock__icon">${icons[pil.icon]}</span>
+            <span class="hero-dock__body">
+              <strong class="hero-dock__title">${escapeHtml(pil.label)}</strong>
+              <span class="hero-dock__sub">${escapeHtml(pil.sub)}</span>
+            </span>
+            <span class="hero-dock__arrow" aria-hidden="true">${icons.arrowRight}</span>
+          </a>`
+            )
+            .join('\n          ')}
+        </nav>
       </div>
     </div>
   </section>
@@ -173,16 +196,30 @@ export function renderAboutPage(data) {
     </div>
   </section>
 
-  <!-- Company Story + Signature Diverse Hands Visual -->
+  <!-- Company Story + Institutional Credential Card -->
   <section class="section">
     <div class="container story-grid">
       <div class="prose" style="margin-inline: 0;">
         <h2>${escapeHtml(p.storyTitle)}</h2>
         ${p.storyParagraphs.map((para) => `<p>${escapeHtml(para)}</p>`).join('\n        ')}
       </div>
-      <div class="story-media">
-        <img src="/assets/hands.jpg" width="2000" height="696" loading="lazy" decoding="async" alt="${escapeHtml(p.storyImageAlt)}">
-      </div>
+      <aside class="about-highlight-card">
+        <span class="eyebrow">${escapeHtml(p.storyCardEyebrow)}</span>
+        <h3>${escapeHtml(p.storyCardTitle)}</h3>
+        <ul class="about-highlight-list">
+          ${p.storyHighlights
+            .map(
+              (item) => `<li>
+            <span class="about-highlight-list__icon">${icons.check}</span>
+            <div>
+              <strong>${escapeHtml(item.label)}</strong>
+              <p>${escapeHtml(item.text)}</p>
+            </div>
+          </li>`
+            )
+            .join('\n          ')}
+        </ul>
+      </aside>
     </div>
   </section>
 

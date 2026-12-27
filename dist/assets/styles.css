@@ -732,21 +732,21 @@ a:hover {
   color: var(--color-surface-white);
 }
 
-/* Hero (Homepage — Bright Light Background + Dark Blue & Orange Accents + Hands Photo) */
+/* Hero (Editorial Panoramic Layout — Centered Intro + Full-Width Art-Directed Hands Showcase + Overlapping Service Dock) */
 .hero {
   position: relative;
   overflow: hidden;
-  padding-block: 2.1rem 2.75rem;
+  padding-block: 2.25rem 2.85rem;
   background:
-    radial-gradient(circle at 86% 16%, rgba(242, 107, 29, 0.12), transparent 45%),
-    radial-gradient(circle at 12% 84%, rgba(21, 50, 91, 0.08), transparent 48%),
-    linear-gradient(180deg, #ffffff 0%, #eff6fd 100%);
+    radial-gradient(circle at 88% 12%, rgba(242, 107, 29, 0.13), transparent 42%),
+    radial-gradient(circle at 12% 22%, rgba(21, 50, 91, 0.08), transparent 44%),
+    linear-gradient(180deg, #ffffff 0%, #eef5fc 100%);
   border-bottom: 1px solid var(--color-border-subtle);
 }
 
 @media (min-width: 640px) {
   .hero {
-    padding-block: clamp(3rem, 5.8vw, 4.85rem);
+    padding-block: clamp(3rem, 5.2vw, 4.5rem) clamp(3.25rem, 5.5vw, 4.75rem);
   }
 }
 
@@ -754,74 +754,54 @@ a:hover {
   content: "";
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(21, 50, 91, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(21, 50, 91, 0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+  background-image: radial-gradient(rgba(21, 50, 91, 0.09) 1.25px, transparent 1.25px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 75% 55% at 50% 24%, #000 15%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 55% at 50% 24%, #000 15%, transparent 90%);
   pointer-events: none;
 }
 
-.hero__grid {
+.hero__intro {
   position: relative;
-  z-index: 1;
-  display: grid;
-  gap: 2.25rem;
-  align-items: center;
+  z-index: 2;
+  max-width: 52rem;
+  margin-inline: auto;
+  text-align: center;
 }
 
-@media (min-width: 960px) {
-  .hero__grid {
-    grid-template-columns: 1.08fr 0.92fr;
-    gap: 3.25rem;
-  }
+.hero__intro h1 {
+  font-size: clamp(1.85rem, 4.6vw, 3.05rem);
+  line-height: 1.22;
+  margin-bottom: 1.1rem;
 }
 
-.hero__title-highlight {
-  color: var(--color-orange-700);
-}
-
-/* Interactive Core Service Pills in Homepage Hero */
-.hero__pillars {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-block: 1.1rem 0.25rem;
-  padding: 0;
-  list-style: none;
-}
-
-.hero__pillar-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.38rem 0.85rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-surface-white);
-  border: 1.5px solid var(--color-border);
+.hero__h1-lead {
+  display: block;
   color: var(--color-ink-900);
-  font-size: 0.9rem;
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: var(--shadow-xs);
-  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
-.hero__pillar-pill::before {
-  content: "";
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background-color: var(--color-orange-500);
-  flex-shrink: 0;
-}
-
-.hero__pillar-pill:hover {
-  border-color: var(--color-orange-500);
-  background-color: var(--color-orange-50);
+.hero__h1-accent {
+  display: inline-block;
+  position: relative;
   color: var(--color-orange-700);
-  transform: translateY(-1px);
+  padding-bottom: 0.14em;
+}
+
+.hero__h1-accent::after {
+  content: "";
+  position: absolute;
+  inset-inline: 4%;
+  bottom: 0;
+  height: 0.13em;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, transparent 0%, var(--color-orange-500) 22%, var(--color-orange-400) 78%, transparent 100%);
+  opacity: 0.75;
+}
+
+.hero__lead {
+  max-width: 44rem;
+  margin-inline: auto;
+  margin-bottom: 0;
 }
 
 /* Mobile-first symmetric CTA Grid */
@@ -829,7 +809,7 @@ a:hover {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.625rem;
-  margin-top: 1.45rem;
+  margin-top: 1.5rem;
 }
 
 .hero__actions > .btn {
@@ -861,6 +841,9 @@ a:hover {
     gap: 0.85rem;
     margin-top: 1.65rem;
   }
+  .hero__actions--center {
+    justify-content: center;
+  }
   .hero__actions > .btn {
     width: auto;
     min-height: auto;
@@ -868,19 +851,23 @@ a:hover {
 }
 
 .hero__trust-note {
-  margin-top: 1.25rem;
+  margin-top: 1.2rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  gap: 0.5rem 1.15rem;
   font-size: 0.875rem;
   color: var(--color-ink-700);
   font-weight: 600;
 }
 
+.hero__trust-note--center {
+  justify-content: center;
+}
+
 @media (min-width: 640px) {
   .hero__trust-note {
-    margin-top: 1.45rem;
-    gap: 1.25rem;
+    margin-top: 1.35rem;
+    gap: 1.35rem;
     font-size: 0.925rem;
   }
 }
@@ -888,88 +875,266 @@ a:hover {
 .hero__trust-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.38rem;
 }
 
 .hero__trust-item svg {
   color: var(--color-orange-600);
 }
 
-/* Framed Diverse Hands Visual Card (Light Frame + Dark Blue & Orange Badge Bar) */
-.hero__visual {
+/* Art-Directed Panoramic Diverse Hands Showcase + Overlapping 4-Card Service Dock */
+.hero-showcase {
   position: relative;
-  background: var(--color-surface-white);
-  border: 2px solid var(--color-border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 0.75rem;
-  box-shadow:
-    0 20px 46px rgba(21, 50, 91, 0.12),
-    0 0 0 1px rgba(242, 107, 29, 0.15);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  z-index: 2;
+  margin-top: clamp(1.85rem, 3.6vw, 2.65rem);
 }
 
-@media (min-width: 640px) {
-  .hero__visual {
-    padding: 0.95rem;
+/* Soft ambient brand halos behind the panoramic stage */
+.hero-showcase::before,
+.hero-showcase::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(36px);
+}
+
+.hero-showcase::before {
+  width: 18rem;
+  height: 12rem;
+  top: -1.5rem;
+  inset-inline-start: -2rem;
+  background: rgba(242, 107, 29, 0.22);
+}
+
+.hero-showcase::after {
+  width: 20rem;
+  height: 13rem;
+  bottom: 0.5rem;
+  inset-inline-end: -2rem;
+  background: rgba(21, 50, 91, 0.18);
+}
+
+.hero-showcase__frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.35rem;
+  background: linear-gradient(135deg, #e8f0f8 0%, #dce8f5 100%);
+  box-shadow:
+    0 22px 52px rgba(21, 50, 91, 0.14),
+    0 0 0 4px rgba(255, 255, 255, 0.96),
+    0 0 0 5px rgba(21, 50, 91, 0.1);
+}
+
+@media (min-width: 768px) {
+  .hero-showcase__frame {
+    border-radius: 1.85rem;
   }
 }
 
-.hero__visual:hover {
-  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  box-shadow:
-    0 26px 56px rgba(21, 50, 91, 0.16),
-    0 0 0 2px rgba(242, 107, 29, 0.45);
-}
-
-.hero__visual-frame {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface-100);
-}
-
-.hero__visual-frame img {
+.hero-showcase__img {
   display: block;
   width: 100%;
-  height: auto;
+  min-height: 13.5rem;
+  max-height: 25.5rem;
+  object-fit: cover;
+  object-position: center;
+  filter: contrast(1.03) saturate(1.06);
+  transform: scale(1.01);
 }
 
-.hero__visual-caption {
-  margin-top: 0.75rem;
-  padding: 0.75rem 1rem;
-  border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, #15325b 0%, #1e457c 100%);
-  color: var(--color-surface-white);
-  display: flex;
+@media (min-width: 640px) {
+  .hero-showcase__img {
+    min-height: 17rem;
+    height: auto;
+  }
+}
+
+/* Studio Color-Harmonization Glaze: airy Dark-Blue & Warm-Orange corner tint keeping the hands bright & natural */
+.hero-showcase__glaze {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(112deg, rgba(21, 50, 91, 0.22) 0%, transparent 28%, transparent 72%, rgba(242, 107, 29, 0.18) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, transparent 54%, rgba(14, 36, 68, 0.42) 100%);
+}
+
+/* Floating Frosted Brand Pill at top corner of the panoramic photo */
+.hero-showcase__badge {
+  position: absolute;
+  top: 0.85rem;
+  inset-inline-start: 0.85rem;
+  z-index: 2;
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 0.85rem;
+  gap: 0.45rem;
+  max-width: calc(100% - 1.7rem);
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 24px rgba(14, 36, 68, 0.18);
+  color: var(--color-ink-900);
+  font-size: 0.82rem;
+  line-height: 1.3;
 }
 
-.hero__visual-badge {
+@media (min-width: 640px) {
+  .hero-showcase__badge {
+    top: 1.2rem;
+    inset-inline-start: 1.25rem;
+    padding: 0.48rem 1.05rem;
+    font-size: 0.875rem;
+  }
+}
+
+.hero-showcase__badge-dot {
+  width: 0.52rem;
+  height: 0.52rem;
+  border-radius: 50%;
+  background-color: var(--color-orange-500);
+  box-shadow: 0 0 0 3px rgba(242, 107, 29, 0.22);
+  flex-shrink: 0;
+}
+
+.hero-showcase__badge-sep {
+  color: var(--color-orange-600);
+  font-weight: 800;
+}
+
+@media (max-width: 520px) {
+  .hero-showcase__badge-sep,
+  .hero-showcase__badge > span:last-child {
+    display: none;
+  }
+}
+
+/* Overlapping 4-Card Core Service Dock bridging the bottom edge of the hands panorama */
+.hero-dock {
+  position: relative;
+  z-index: 3;
+  margin-top: -1.85rem;
+  padding-inline: 0.65rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 540px) {
+  .hero-dock {
+    grid-template-columns: repeat(2, 1fr);
+    padding-inline: 1.25rem;
+    gap: 0.85rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-dock {
+    margin-top: -2.65rem;
+    padding-inline: 2rem;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+}
+
+.hero-dock__card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.95rem 1.05rem;
+  background-color: var(--color-surface-white);
+  border: 1px solid var(--color-border-subtle);
+  border-top: 3px solid var(--color-ink-900);
+  border-radius: var(--radius-md);
+  box-shadow: 0 14px 32px rgba(21, 50, 91, 0.11);
+  text-decoration: none;
+  color: var(--color-ink-900);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s ease,
+    border-color 0.2s ease;
+}
+
+.hero-dock__card:nth-child(odd) {
+  border-top-color: var(--color-orange-500);
+}
+
+@media (hover: hover) {
+  .hero-dock__card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-orange-200);
+    border-top-color: var(--color-orange-500);
+    box-shadow: 0 20px 38px rgba(21, 50, 91, 0.15);
+  }
+}
+
+.hero-dock__icon {
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, var(--color-orange-50) 0%, var(--color-orange-100) 100%);
+  border: 1px solid var(--color-orange-200);
+  color: var(--color-ink-900);
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.82rem;
-  font-weight: 800;
-  background-color: var(--color-orange-600);
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-dock__card:hover .hero-dock__icon {
+  background: var(--color-ink-900);
+  border-color: var(--color-ink-900);
   color: #ffffff;
-  padding: 0.25rem 0.7rem;
-  border-radius: var(--radius-pill);
 }
 
-.hero__visual-text {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #f0f6fc;
+.hero-dock__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  flex: 1;
 }
 
-/* About Page Story + Hands Split Grid */
+.hero-dock__title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--color-ink-900);
+  line-height: 1.25;
+}
+
+.hero-dock__sub {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-ink-600);
+  line-height: 1.3;
+}
+
+.hero-dock__arrow {
+  color: var(--color-orange-600);
+  display: inline-flex;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+html[dir="ltr"] .hero-dock__card:hover .hero-dock__arrow {
+  transform: translateX(3px);
+}
+
+html[dir="rtl"] .hero-dock__card:hover .hero-dock__arrow {
+  transform: translateX(-3px);
+}
+
+/* About Page Story + Institutional Credential Card */
 .story-grid {
   display: grid;
   gap: 2rem;
-  align-items: center;
+  align-items: start;
 }
 
 @media (min-width: 920px) {
@@ -979,19 +1144,60 @@ a:hover {
   }
 }
 
-.story-media {
-  background: var(--color-surface-white);
-  border: 2px solid var(--color-border-subtle);
+.about-highlight-card {
+  background: linear-gradient(180deg, #ffffff 0%, var(--color-surface-50) 100%);
+  border: 1.5px solid var(--color-border);
+  border-top: 4px solid var(--color-orange-500);
   border-radius: var(--radius-lg);
-  padding: 0.75rem;
+  padding: clamp(1.5rem, 3vw, 2.1rem);
   box-shadow: var(--shadow-sm);
 }
 
-.story-media img {
+.about-highlight-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 1.25rem;
+}
+
+.about-highlight-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.about-highlight-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.about-highlight-list__icon {
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  background-color: var(--color-orange-50);
+  border: 1px solid var(--color-orange-200);
+  color: var(--color-orange-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.about-highlight-list strong {
   display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-md);
+  color: var(--color-ink-900);
+  font-size: 0.98rem;
+  margin-bottom: 0.15rem;
+}
+
+.about-highlight-list p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-ink-600);
+  line-height: 1.5;
 }
 
 /* Page Header (Inner Pages — Airy Light Header) */
@@ -2323,10 +2529,9 @@ html.a11y-contrast-dark .form-card,
 html.a11y-contrast-dark .map-card,
 html.a11y-contrast-dark .cta-banner,
 html.a11y-contrast-dark .client-badge,
-html.a11y-contrast-dark .hero__pillar-pill,
-html.a11y-contrast-dark .hero__visual,
-html.a11y-contrast-dark .hero__visual-caption,
-html.a11y-contrast-dark .story-media,
+html.a11y-contrast-dark .hero-dock__card,
+html.a11y-contrast-dark .hero-showcase__badge,
+html.a11y-contrast-dark .about-highlight-card,
 html.a11y-contrast-dark .notice-box {
   background: #000000 !important;
   color: #ffffff !important;
@@ -2345,7 +2550,11 @@ html.a11y-contrast-dark p,
 html.a11y-contrast-dark li,
 html.a11y-contrast-dark label,
 html.a11y-contrast-dark .stat-item__value,
-html.a11y-contrast-dark .stat-item__label {
+html.a11y-contrast-dark .stat-item__label,
+html.a11y-contrast-dark .hero__h1-lead,
+html.a11y-contrast-dark .hero__h1-accent,
+html.a11y-contrast-dark .hero-dock__title,
+html.a11y-contrast-dark .hero-dock__sub {
   color: #ffffff !important;
 }
 
@@ -2391,7 +2600,9 @@ html.a11y-contrast-light .contact-list__item,
 html.a11y-contrast-light .form-card,
 html.a11y-contrast-light .map-card,
 html.a11y-contrast-light .cta-banner,
-html.a11y-contrast-light .hero__visual-caption,
+html.a11y-contrast-light .hero-dock__card,
+html.a11y-contrast-light .hero-showcase__badge,
+html.a11y-contrast-light .about-highlight-card,
 html.a11y-contrast-light .client-badge {
   background: #ffffff !important;
   color: #000000 !important;
