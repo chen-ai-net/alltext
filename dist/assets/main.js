@@ -248,7 +248,7 @@
 
   // 5b. Cursor-Following Spotlight on Interactive Surfaces
   const spotlightNodes = document.querySelectorAll(
-    '.card, .service-block, .client-badge, .client-logo-card, .timeline__item, .dossier-box, .form-card'
+    '.card, .service-block, .client-badge, .client-logo-card, .timeline__item, .dossier-box, .form-card, .about-highlight-card'
   );
   if (window.matchMedia('(pointer: fine)').matches) {
     spotlightNodes.forEach((el) => {
@@ -260,29 +260,12 @@
         el.style.setProperty('--spot-y', `${(e.clientY - rect.top).toFixed(1)}px`);
       });
     });
-
-    // Subtle 3D Perspective Tilt on Homepage Hero Visual
-    const heroVisual = document.querySelector('.hero__visual');
-    if (heroVisual) {
-      heroVisual.addEventListener('pointermove', (e) => {
-        if (prefersReducedMotion()) return;
-        const rect = heroVisual.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        heroVisual.style.setProperty('--tilt-x', `${(-ny * 7).toFixed(2)}deg`);
-        heroVisual.style.setProperty('--tilt-y', `${(nx * 7).toFixed(2)}deg`);
-      });
-      heroVisual.addEventListener('pointerleave', () => {
-        heroVisual.style.setProperty('--tilt-x', '0deg');
-        heroVisual.style.setProperty('--tilt-y', '0deg');
-      });
-    }
   }
 
   // 5c. Scroll-Triggered Staggered Reveal & Live Stat Number Counters
   if ('IntersectionObserver' in window && !prefersReducedMotion()) {
     const revealTargets = document.querySelectorAll(
-      '.section-header, .card, .service-block, .client-badge, .client-logo-card, .timeline__item, .faq-item, .dossier-box, .cta-banner, .contact-list__item, .form-card, .map-card'
+      '.section-header-row, :not(.section-header-row) > .section-header, .card, .service-block, .client-badge, .client-logo-card, .timeline__item, .faq-item, .dossier-box, .cta-banner, .contact-list__item, .form-card, .map-card, .about-highlight-card'
     );
 
     revealTargets.forEach((el, index) => {

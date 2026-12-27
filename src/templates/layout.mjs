@@ -180,10 +180,10 @@ export function renderLayout({
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff">
 
-  <!-- Modern Typography (Heebo & Inter with instant system fallbacks) -->
+  <!-- Modern Typography (Heebo for Hebrew RTL & Plus Jakarta Sans for English LTR) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
 
   <!-- Restore saved accessibility preferences before paint (zero FOUC) -->
@@ -217,12 +217,13 @@ export function renderLayout({
       <span class="utility-badge"><span class="live-pulse" aria-hidden="true"></span> ${icons.shield} ${escapeHtml(data.ui.utilityBadge)}</span>
       <div class="utility-bar__contacts">
         <a href="${data.contact.phoneHref}">${icons.phone} <span class="ltr-text">${escapeHtml(data.contact.phoneDisplay)}</span></a>
+        <span class="utility-bar__sep" aria-hidden="true"></span>
         <a href="mailto:${data.contact.email}">${icons.mail} <span class="ltr-text">${escapeHtml(data.contact.email)}</span></a>
       </div>
     </div>
   </div>
 
-  <!-- Main Header (Crisp Light surface showcasing logo-navy.png in Orange & Dark Blue) -->
+  <!-- Main Header (Frosted Crisp Surface showcasing logo-navy.png + Segmented Nav Track) -->
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand-logo" href="${homePath}" aria-label="${escapeHtml(data.siteName)} — ${escapeHtml(data.ui.homeBreadcrumb)}">
@@ -270,7 +271,7 @@ export function renderLayout({
       </div>
     </div>
 
-    <!-- Glowing Scroll Progress Beam -->
+    <!-- Subtle Scroll Progress Beam -->
     <div class="scroll-progress" aria-hidden="true">
       <div class="scroll-progress__bar" data-scroll-progress></div>
     </div>
@@ -280,18 +281,16 @@ export function renderLayout({
 ${bodyHtml}
   </main>
 
-  <!-- Site Footer (Light Airy Surface with Dark Blue & Orange Accents) -->
+  <!-- Site Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <div>
-          <a class="brand-logo" href="${homePath}" style="margin-bottom: 0.9rem;">
+        <div class="footer-brand">
+          <a class="brand-logo footer-brand__logo" href="${homePath}">
             <img class="brand-logo__img brand-logo__img--footer" src="/assets/logo-navy.png" width="160" height="45" alt="${escapeHtml(data.ui.logoAlt)}">
           </a>
-          <p style="margin-bottom: 0.5rem; color: var(--color-ink-900); font-weight: 700; font-size: 0.95rem;">
-            ${escapeHtml(data.legalName)}
-          </p>
-          <p style="max-width: 26rem; color: var(--color-ink-700); font-size: 0.95rem;">
+          <p class="footer-brand__legal">${escapeHtml(data.legalName)}</p>
+          <p class="footer-brand__desc">
             ${
               data.lang === 'he'
                 ? 'שירותי תרגום מסמכים, מתורגמנות, הקלטה, תמלול, הקלדה והנגשה למשרדי ממשלה, מוסדות ציבור, משרדי עורכי דין וחברות בינלאומיות מאז 2006.'
@@ -315,13 +314,13 @@ ${bodyHtml}
             <li><a href="${data.contact.phoneHref}">${icons.phone} <span class="ltr-text">${escapeHtml(data.contact.phoneDisplay)}</span></a></li>
             <li><a href="${data.contact.whatsappHref}" target="_blank" rel="noopener noreferrer">${icons.whatsapp} <span>${escapeHtml(data.contact.whatsappDisplay)}</span></a></li>
             <li><a href="mailto:${data.contact.email}">${icons.mail} <span class="ltr-text">${escapeHtml(data.contact.email)}</span></a></li>
-            <li><span>${icons.mapPin} ${escapeHtml(data.contact.address)}</span></li>
+            <li class="footer-address">${icons.mapPin} <span>${escapeHtml(data.contact.address)}</span></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p style="margin: 0;">© <span data-current-year>2026</span> ${escapeHtml(data.ui.copyrightSuffix)}</p>
+        <p class="footer-bottom__copy">© <span data-current-year>2026</span> ${escapeHtml(data.ui.copyrightSuffix)}</p>
         <ul class="footer-legal-links" aria-label="${escapeHtml(data.ui.footerLegalTitle)}">
           ${data.legalNav
             .map((item) => `<li><a href="${item.path}">${escapeHtml(item.label)}</a></li>`)

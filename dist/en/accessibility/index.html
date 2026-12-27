@@ -30,10 +30,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff">
 
-  <!-- Modern Typography (Heebo & Inter with instant system fallbacks) -->
+  <!-- Modern Typography (Heebo for Hebrew RTL & Plus Jakarta Sans for English LTR) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
 
   <!-- Restore saved accessibility preferences before paint (zero FOUC) -->
@@ -67,12 +67,13 @@
       <span class="utility-badge"><span class="live-pulse" aria-hidden="true"></span> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg> Trusted Israeli Language &amp; Public-Sector Supplier Since 2006</span>
       <div class="utility-bar__contacts">
         <a href="tel:+972722111102"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span class="ltr-text">+972-72-211-1102</span></a>
+        <span class="utility-bar__sep" aria-hidden="true"></span>
         <a href="mailto:office@alltext.co.il"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> <span class="ltr-text">office@alltext.co.il</span></a>
       </div>
     </div>
   </div>
 
-  <!-- Main Header (Crisp Light surface showcasing logo-navy.png in Orange & Dark Blue) -->
+  <!-- Main Header (Frosted Crisp Surface showcasing logo-navy.png + Segmented Nav Track) -->
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand-logo" href="/en/" aria-label="AllText — Home">
@@ -128,7 +129,7 @@
       </div>
     </div>
 
-    <!-- Glowing Scroll Progress Beam -->
+    <!-- Subtle Scroll Progress Beam -->
     <div class="scroll-progress" aria-hidden="true">
       <div class="scroll-progress__bar" data-scroll-progress></div>
     </div>
@@ -151,54 +152,54 @@
   </section>
 
   <section class="section">
-    <div class="container prose" style="margin-inline: 0;">
-      
-      <h2>Compliance Standard</h2>
-      <p>This website has been engineered from the ground up in accordance with Israeli Equal Rights for Persons with Disabilities Regulations and Israeli Standard IS 5568, aligned with W3C WCAG 2.1 Level AA guidelines.</p>
-      <p>Accessibility is built directly into the semantic HTML and CSS structure, complemented by a built-in keyboard-accessible Accessibility Tools menu (shortcut: Alt+A) for personalized display adjustments.</p>
-      
-      <h2>Key Accessibility Accommodations Implemented</h2>
-      
-      <ul>
-        <li>Semantic landmark structure (header, nav, main, footer) and strict heading hierarchy (a single H1 per page followed sequentially by H2 and H3 headings).</li>
-        <li>Full keyboard-only operability (Tab, Shift+Tab, Enter, and Escape to close the mobile menu), prominent visible focus rings, and a Skip to Main Content link at the top of every page.</li>
-        <li>High-contrast color combinations meeting WCAG 2.1 AA contrast ratios across text and interactive controls.</li>
-        <li>Clean text scaling up to 200% browser zoom without layout breakage or content truncation, plus responsive support across mobile and tablet portrait/landscape orientations.</li>
-        <li>Descriptive alternative text for meaningful graphics and aria-hidden attributes on decorative line icons.</li>
-        <li>Accurate language and reading direction declarations on every page (RTL Hebrew and LTR English).</li>
-      </ul>
-      <h2>Known Limitations &amp; Compatibility</h2>
-      <p>The site is compatible with modern versions of Chrome, Safari, Edge, and Firefox, as well as NVDA and VoiceOver screen readers.</p>
-      <p>If you require any downloadable PDF document in an alternative accessible text format, please contact us and we will gladly provide it.</p>
-      
-      <h2>Accessibility Coordinator Contact</h2>
-      <p>If you encounter any accessibility barrier or need assistance, please reach out to our team:</p>
-      <ul>
-        <li>Accessibility Coordinator: [Coordinator Name — To be confirmed by AllText]</li>
-        <li>Phone: +972-72-211-1102 / 1-700-722-227</li>
-        <li>Email: office@alltext.co.il</li>
-        <li>Address: 5 Druyanov St., Tel Aviv 63143, Israel</li>
-      </ul>
-      <h2>Last Updated</h2>
-      <p>This Accessibility Statement was last updated in December 2026.</p>
-      
+    <div class="container">
+      <div class="legal-sheet prose">
+        
+        <h2>Compliance Standard</h2>
+        <p>This website has been engineered from the ground up in accordance with Israeli Equal Rights for Persons with Disabilities Regulations and Israeli Standard IS 5568, aligned with W3C WCAG 2.1 Level AA guidelines.</p>
+        <p>Accessibility is built directly into the semantic HTML and CSS structure, complemented by a built-in keyboard-accessible Accessibility Tools menu (shortcut: Alt+A) for personalized display adjustments.</p>
+        
+        <h2>Key Accessibility Accommodations Implemented</h2>
+        
+        <ul>
+          <li>Semantic landmark structure (header, nav, main, footer) and strict heading hierarchy (a single H1 per page followed sequentially by H2 and H3 headings).</li>
+          <li>Full keyboard-only operability (Tab, Shift+Tab, Enter, and Escape to close the mobile menu), prominent visible focus rings, and a Skip to Main Content link at the top of every page.</li>
+          <li>High-contrast color combinations meeting WCAG 2.1 AA contrast ratios across text and interactive controls.</li>
+          <li>Clean text scaling up to 200% browser zoom without layout breakage or content truncation, plus responsive support across mobile and tablet portrait/landscape orientations.</li>
+          <li>Descriptive alternative text for meaningful graphics and aria-hidden attributes on decorative line icons.</li>
+          <li>Accurate language and reading direction declarations on every page (RTL Hebrew and LTR English).</li>
+        </ul>
+        <h2>Known Limitations &amp; Compatibility</h2>
+        <p>The site is compatible with modern versions of Chrome, Safari, Edge, and Firefox, as well as NVDA and VoiceOver screen readers.</p>
+        <p>If you require any downloadable PDF document in an alternative accessible text format, please contact us and we will gladly provide it.</p>
+        
+        <h2>Accessibility Coordinator Contact</h2>
+        <p>If you encounter any accessibility barrier or need assistance, please reach out to our team:</p>
+        <ul>
+          <li>Accessibility Coordinator: [Coordinator Name — To be confirmed by AllText]</li>
+          <li>Phone: +972-72-211-1102 / 1-700-722-227</li>
+          <li>Email: office@alltext.co.il</li>
+          <li>Address: 5 Druyanov St., Tel Aviv 63143, Israel</li>
+        </ul>
+        <h2>Last Updated</h2>
+        <p>This Accessibility Statement was last updated in December 2026.</p>
+        
+      </div>
     </div>
   </section>
 
   </main>
 
-  <!-- Site Footer (Light Airy Surface with Dark Blue & Orange Accents) -->
+  <!-- Site Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <div>
-          <a class="brand-logo" href="/en/" style="margin-bottom: 0.9rem;">
+        <div class="footer-brand">
+          <a class="brand-logo footer-brand__logo" href="/en/">
             <img class="brand-logo__img brand-logo__img--footer" src="/assets/logo-navy.png" width="160" height="45" alt="AllText Logo — Document Translation, Interpreting, Transcription &amp; Accessibility">
           </a>
-          <p style="margin-bottom: 0.5rem; color: var(--color-ink-900); font-weight: 700; font-size: 0.95rem;">
-            AllText Advanced Office Services Ltd.
-          </p>
-          <p style="max-width: 26rem; color: var(--color-ink-700); font-size: 0.95rem;">
+          <p class="footer-brand__legal">AllText Advanced Office Services Ltd.</p>
+          <p class="footer-brand__desc">
             Document translation, simultaneous interpreting, recording, transcription, typing, and accessibility services for Israeli government bodies, law firms, and global clients since 2006.
           </p>
         </div>
@@ -220,13 +221,13 @@
             <li><a href="tel:+972722111102"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span class="ltr-text">+972-72-211-1102</span></a></li>
             <li><a href="https://wa.me/972722111102?text=Hello%20AllText%2C%20I%20would%20like%20to%20request%20a%20quote" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> <span>+972-72-211-1102 (WhatsApp)</span></a></li>
             <li><a href="mailto:office@alltext.co.il"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> <span class="ltr-text">office@alltext.co.il</span></a></li>
-            <li><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> 5 Druyanov St., Tel Aviv 63143, Israel</span></li>
+            <li class="footer-address"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> <span>5 Druyanov St., Tel Aviv 63143, Israel</span></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p style="margin: 0;">© <span data-current-year>2026</span> All rights reserved to AllText Advanced Office Services Ltd. (Reg. No. 514503713).</p>
+        <p class="footer-bottom__copy">© <span data-current-year>2026</span> All rights reserved to AllText Advanced Office Services Ltd. (Reg. No. 514503713).</p>
         <ul class="footer-legal-links" aria-label="Legal &amp; Accessibility">
           <li><a href="/en/accessibility/">Accessibility Statement</a></li>
           <li><a href="/en/privacy/">Privacy Policy</a></li>

@@ -30,10 +30,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff">
 
-  <!-- Modern Typography (Heebo & Inter with instant system fallbacks) -->
+  <!-- Modern Typography (Heebo for Hebrew RTL & Plus Jakarta Sans for English LTR) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
 
   <!-- Restore saved accessibility preferences before paint (zero FOUC) -->
@@ -67,12 +67,13 @@
       <span class="utility-badge"><span class="live-pulse" aria-hidden="true"></span> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg> ספק מנוסה למגזר הציבורי ולחברות מ-2006</span>
       <div class="utility-bar__contacts">
         <a href="tel:1700722227"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span class="ltr-text">1-700-722-227</span></a>
+        <span class="utility-bar__sep" aria-hidden="true"></span>
         <a href="mailto:office@alltext.co.il"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> <span class="ltr-text">office@alltext.co.il</span></a>
       </div>
     </div>
   </div>
 
-  <!-- Main Header (Crisp Light surface showcasing logo-navy.png in Orange & Dark Blue) -->
+  <!-- Main Header (Frosted Crisp Surface showcasing logo-navy.png + Segmented Nav Track) -->
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand-logo" href="/" aria-label="AllText — אולטקסט — דף הבית">
@@ -128,7 +129,7 @@
       </div>
     </div>
 
-    <!-- Glowing Scroll Progress Beam -->
+    <!-- Subtle Scroll Progress Beam -->
     <div class="scroll-progress" aria-hidden="true">
       <div class="scroll-progress__bar" data-scroll-progress></div>
     </div>
@@ -136,207 +137,371 @@
 
   <main id="main-content" tabindex="-1">
 
-  <!-- 1. Editorial Panoramic Hero (Centered Typography + Full-Width Art-Directed Hands Stage + Overlapping Service Dock) -->
-  <section class="hero hero--panoramic">
+  <!-- 1. Editorial Split Hero + Gallery-Framed Hands Stage + Integrated Architectural Stats -->
+  <section class="hero">
     <div class="container">
-      <div class="hero__intro">
-        <span class="eyebrow">אולטקסט שירותי משרד מתקדמים בע&quot;מ · מאז 2006</span>
-        <h1>
-          <span class="hero__h1-lead">תרגום מסמכים, מתורגמנות,</span>
-          <span class="hero__h1-accent">הקלטה, תמלול, הקלדה והנגשה</span>
-        </h1>
-        <p class="lead hero__lead">AllText מספקת פתרונות שפה, תיעוד והנגשה מדויקים ב-40+ שפות עבור משרדי ממשלה, מערכת הביטחון, משרדי עורכי דין וחברות בארץ ובעולם — בסודיות מלאה ובזמינות גבוהה.</p>
-        <div class="hero__actions hero__actions--center">
-          <a class="btn btn--primary" href="/contact/">בקשת הצעת מחיר <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          <a class="btn btn--whatsapp" href="https://wa.me/972722111102?text=%D7%A9%D7%9C%D7%95%D7%9D%20AllText%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> <span>שיחה בוואטסאפ</span></a>
-          <a class="btn btn--outline" href="tel:1700722227"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span class="ltr-text">1-700-722-227</span></a>
-        </div>
-        <div class="hero__trust-note hero__trust-note--center">
-          <span class="hero__trust-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> ח.פ. 514503713</span>
-          <span class="hero__trust-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> ניסיון מוכח במכרזים ממשלתיים</span>
-          <span class="hero__trust-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> עמידה בנהלי סודיות מחמירים</span>
-        </div>
-      </div>
-
-      <!-- Art-Directed Panoramic Diverse Hands Showcase + Overlapping 4-Pillar Service Dock -->
-      <div class="hero-showcase">
-        <div class="hero-showcase__frame">
-          <img
-            class="hero-showcase__img"
-            src="/assets/hands.jpg"
-            width="2000"
-            height="696"
-            fetchpriority="high"
-            decoding="sync"
-            alt="ידיים שלובות במגוון גוונים המסמלות חיבור אנושי, גישור בין תרבויות ותקשורת רב-לשונית בחברת AllText"
-          >
-          <div class="hero-showcase__glaze" aria-hidden="true"></div>
-          <div class="hero-showcase__badge">
-            <span class="hero-showcase__badge-dot" aria-hidden="true"></span>
-            <strong>40+ שפות</strong>
-            <span class="hero-showcase__badge-sep" aria-hidden="true">·</span>
-            <span>גישור אנושי ומקצועי</span>
+      <div class="hero__header">
+        <div class="hero__headline">
+          <span class="eyebrow">אולטקסט שירותי משרד מתקדמים בע&quot;מ · מאז 2006</span>
+          <h1>
+            <span class="hero__h1-lead">תרגום מסמכים, מתורגמנות,</span>
+            <span class="hero__h1-accent">הקלטה, תמלול, הקלדה והנגשה</span>
+          </h1>
+          <div class="hero__trust-note">
+            <span class="hero__trust-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> ח.פ. 514503713</span>
+            <span class="hero__trust-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> ניסיון מוכח במכרזים ממשלתיים</span>
+            <span class="hero__trust-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> עמידה בנהלי סודיות מחמירים</span>
           </div>
         </div>
 
-        <nav class="hero-dock" aria-label="תחומי שירות מרכזיים">
-          <a class="hero-dock__card spotlight-surface" href="/services/#translation-editing">
-            <span class="hero-dock__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span>
-            <span class="hero-dock__body">
-              <strong class="hero-dock__title">תרגום מסמכים</strong>
-              <span class="hero-dock__sub">משפטי, נוטריוני, עסקי וטכני</span>
-            </span>
-            <span class="hero-dock__arrow" aria-hidden="true"><svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-          </a>
-          <a class="hero-dock__card spotlight-surface" href="/services/#interpreting">
-            <span class="hero-dock__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></span>
-            <span class="hero-dock__body">
-              <strong class="hero-dock__title">מתורגמנות</strong>
-              <span class="hero-dock__sub">סימולטנית, עוקבת וטלפונית 24/7</span>
-            </span>
-            <span class="hero-dock__arrow" aria-hidden="true"><svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-          </a>
-          <a class="hero-dock__card spotlight-surface" href="/services/#recording-transcription">
-            <span class="hero-dock__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span>
-            <span class="hero-dock__body">
-              <strong class="hero-dock__title">הקלטה, תמלול והקלדה</strong>
-              <span class="hero-dock__sub">פרוטוקולים רשמיים, דיונים וישיבות</span>
-            </span>
-            <span class="hero-dock__arrow" aria-hidden="true"><svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-          </a>
-          <a class="hero-dock__card spotlight-surface" href="/services/#additional-services">
-            <span class="hero-dock__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span>
-            <span class="hero-dock__body">
-              <strong class="hero-dock__title">הנגשה ושפת הסימנים</strong>
-              <span class="hero-dock__sub">כתוביות מונגשות והנגשת כנסים</span>
-            </span>
-            <span class="hero-dock__arrow" aria-hidden="true"><svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-          </a>
-        </nav>
+        <div class="hero__summary">
+          <p class="lead hero__lead">AllText מספקת פתרונות שפה, תיעוד והנגשה מדויקים ב-40+ שפות עבור משרדי ממשלה, מערכת הביטחון, משרדי עורכי דין וחברות בארץ ובעולם — בסודיות מלאה ובזמינות גבוהה.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="/contact/">בקשת הצעת מחיר <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a class="btn btn--whatsapp" href="https://wa.me/972722111102?text=%D7%A9%D7%9C%D7%95%D7%9D%20AllText%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> <span>שיחה בוואטסאפ</span></a>
+            <a class="btn btn--outline" href="tel:1700722227"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span class="ltr-text">1-700-722-227</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery-Framed Panoramic Hands Photograph + Docked 4-Stat Base (Zero Overlap) -->
+      <div class="hero-stage">
+        <div class="hero-stage__card">
+          <div class="hero-showcase__frame">
+            <img
+              class="hero-showcase__img"
+              src="/assets/hands.jpg"
+              width="2000"
+              height="696"
+              fetchpriority="high"
+              decoding="sync"
+              alt="ידיים שלובות במגוון גוונים המסמלות חיבור אנושי, גישור בין תרבויות ותקשורת רב-לשונית בחברת AllText"
+            >
+            <div class="hero-showcase__glaze" aria-hidden="true"></div>
+            <div class="hero-showcase__badge">
+              <span class="hero-showcase__badge-dot" aria-hidden="true"></span>
+              <strong>40+ שפות</strong>
+              <span class="hero-showcase__badge-sep" aria-hidden="true">·</span>
+              <span>גישור אנושי ומקצועי</span>
+            </div>
+          </div>
+
+          <div class="hero-stats" aria-label="נתונים בולטים">
+            <div class="stat-item">
+              <span class="stat-item__value">מ-2006</span>
+              <span class="stat-item__label">שנות פעילות וניסיון מצטבר</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-item__value">40+</span>
+              <span class="stat-item__label">שפות תרגום ומתורגמנות</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-item__value">ציבורי ועסקי</span>
+              <span class="stat-item__label">משרדי ממשלה, ביטחון וחברות</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-item__value">24/7</span>
+              <span class="stat-item__label">זמינות למתורגמנות ופרויקטים דחופים</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. Key Figures -->
-  <section class="stats-band" aria-label="נתונים בולטים">
-    <div class="container stats-grid">
-      <div class="stat-item">
-        <span class="stat-item__value">מ-2006</span>
-        <span class="stat-item__label">שנות פעילות וניסיון מצטבר</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-item__value">40+</span>
-        <span class="stat-item__label">שפות תרגום ומתורגמנות</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-item__value">ציבורי ועסקי</span>
-        <span class="stat-item__label">משרדי ממשלה, ביטחון וחברות</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-item__value">24/7</span>
-        <span class="stat-item__label">זמינות למתורגמנות ופרויקטים דחופים</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. Services Cards (6 cards linking to Services page) -->
+  <!-- 2. Services Bento Grid (5 Cards: 2 Flagship 50% Cards + 3 Specialized 33.3% Cards — Zero Empty Holes) -->
   <section class="section">
     <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">תחומי התמחות</span>
-        <h2>כל שירותי השפה והתיעוד תחת קורת גג אחת</h2>
-        <p class="lead">ניהול פרויקטים מרוכז משלב קליטת החומר ועד בקרת האיכות הסופית, בהתאמה לסטנדרטים של המגזר הציבורי והעסקי.</p>
+      <div class="section-header-row">
+        <div class="section-header">
+          <span class="eyebrow">תחומי התמחות</span>
+          <h2>כל שירותי השפה והתיעוד תחת קורת גג אחת</h2>
+          <p class="lead">ניהול פרויקטים מרוכז משלב קליטת החומר ועד בקרת האיכות הסופית, בהתאמה לסטנדרטים של המגזר הציבורי והעסקי.</p>
+        </div>
+        <div class="section-header-row__action">
+          <a class="btn btn--outline btn--sm" href="/services/">לפירוט כלל השירותים והשאלות הנפוצות <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
       </div>
-      <div class="grid-3">
-        <article class="card">
-          <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></div>
+
+      <div class="services-bento">
+        <article class="card card--featured">
+          <div class="card__top">
+            <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></div>
+            <span class="card__num" aria-hidden="true">01</span>
+          </div>
           <h3>תרגום מסמכים ועריכה מקצועית</h3>
           <p>תרגום מדויק של מסמכים משפטיים, מכרזים, חוזים, מסמכים רפואיים, טכניים ואקדמיים בלמעלה מ-40 שפות, כולל הכנה לאישור נוטריוני.</p>
+          <ul class="card__tags" aria-label="מאפיינים עיקריים">
+            <li class="tag">תרגום מסמכים ונוטריון</li><li class="tag">מסמכי מכרז ורגולציה</li><li class="tag">תרגום טכני ורפואי</li>
+          </ul>
           <a class="card__link" href="/services/#translation-editing">
             <span>מידע נוסף על תרגום מסמכים ועריכה מקצועית</span>
             <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </article>
-        <article class="card">
-          <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></div>
+        <article class="card card--featured">
+          <div class="card__top">
+            <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></div>
+            <span class="card__num" aria-hidden="true">02</span>
+          </div>
           <h3>מתורגמנות סימולטנית, עוקבת וטלפונית</h3>
           <p>מתורגמנים מנוסים לכנסים, דיונים רשמיים, משלחות, בתי משפט ושיחות בינלאומיות בזמינות גבוהה בארץ ובחו&quot;ל.</p>
+          <ul class="card__tags" aria-label="מאפיינים עיקריים">
+            <li class="tag">תרגום סימולטני לכנסים</li><li class="tag">תרגום עוקב לדיונים</li><li class="tag">מתורגמנות טלפונית 24/7</li>
+          </ul>
           <a class="card__link" href="/services/#interpreting">
             <span>מידע נוסף על מתורגמנות סימולטנית, עוקבת וטלפונית</span>
             <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </article>
         <article class="card">
-          <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></div>
+          <div class="card__top">
+            <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></div>
+            <span class="card__num" aria-hidden="true">03</span>
+          </div>
           <h3>הקלטה, תמלול והקלדה</h3>
           <p>הקלטת פרוטוקולים, תמלול מדויק והקלדה מקצועית של דיונים משפטיים, ישיבות מועצה ודירקטוריון, שימועים וראיונות מחקר.</p>
+          <ul class="card__tags" aria-label="מאפיינים עיקריים">
+            <li class="tag">פרוטוקולים ודיונים רשמיים</li><li class="tag">תמלול משפטי והקלדה</li><li class="tag">הקלטת ישיבות בשטח</li>
+          </ul>
           <a class="card__link" href="/services/#recording-transcription">
             <span>מידע נוסף על הקלטה, תמלול והקלדה</span>
             <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </article>
         <article class="card">
-          <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="15" x="2" y="4" rx="2"/><path d="M6 15h4"/><path d="M14 15h4"/><path d="M6 11h8"/><path d="M16 11h2"/></svg></div>
+          <div class="card__top">
+            <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="15" x="2" y="4" rx="2"/><path d="M6 15h4"/><path d="M14 15h4"/><path d="M6 11h8"/><path d="M16 11h2"/></svg></div>
+            <span class="card__num" aria-hidden="true">04</span>
+          </div>
           <h3>כתוביות, דיבוב והנגשת וידאו</h3>
           <p>תרגום, תזמון והנגשה בכתוביות לסרטוני הדרכה, הרצאות, כנסים ותוכן תדמיתי בהתאם לכללי הקריאות והנגישות.</p>
+          <ul class="card__tags" aria-label="מאפיינים עיקריים">
+            <li class="tag">הנגשת וידאו וכתוביות</li><li class="tag">כתוביות בעברית ובשפות זרות</li><li class="tag">קובצי SRT וצריבה בוידאו</li>
+          </ul>
           <a class="card__link" href="/services/#subtitling-dubbing">
             <span>מידע נוסף על כתוביות, דיבוב והנגשת וידאו</span>
             <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </article>
         <article class="card">
-          <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></div>
+          <div class="card__top">
+            <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></div>
+            <span class="card__num" aria-hidden="true">05</span>
+          </div>
           <h3>הנגשה בשפת הסימנים ומענה אנושי</h3>
           <p>הנגשת כנסים ואירועים באמצעות תרגום לשפת הסימנים וקריאת שפתיים, לצד מוקד מענה אנושי מותאם לארגונים 24/7.</p>
+          <ul class="card__tags" aria-label="מאפיינים עיקריים">
+            <li class="tag">הנגשת כנסים ואירועים</li><li class="tag">תרגום לשפת הסימנים</li><li class="tag">מוקד מענה אנושי 24/7</li>
+          </ul>
           <a class="card__link" href="/services/#additional-services">
             <span>מידע נוסף על הנגשה בשפת הסימנים ומענה אנושי</span>
             <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </article>
       </div>
-      <div style="margin-top: 2rem;">
-        <a class="btn btn--outline" href="/services/">לפירוט כלל השירותים והשאלות הנפוצות <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-      </div>
     </div>
   </section>
 
-  <!-- 4. Clients & Sectors Row -->
+  <!-- 3. Institutional Trust: Sectors + Curated 12-Emblem Showcase -->
   <section class="section section--alt">
     <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">אמון מוכח לאורך שנים</span>
-        <h2>עובדים עם מוסדות המדינה, מערכת המשפט והמגזר העסקי</h2>
-        <p class="lead">AllText נבחרה לאורך השנים במכרזים ממשלתיים ומוסדיים (ובהם מכרז החשב הכללי לשירותי תרגום ומתורגמנות) ומשרתת ארגונים מובילים בישראל ובעולם.</p>
+      <div class="section-header-row">
+        <div class="section-header">
+          <span class="eyebrow">אמון מוכח לאורך שנים</span>
+          <h2>עובדים עם מוסדות המדינה, מערכת המשפט והמגזר העסקי</h2>
+          <p class="lead">AllText נבחרה לאורך השנים במכרזים ממשלתיים ומוסדיים (ובהם מכרז החשב הכללי לשירותי תרגום ומתורגמנות) ומשרתת ארגונים מובילים בישראל ובעולם.</p>
+        </div>
+        <div class="section-header-row__action">
+          <a class="btn btn--outline btn--sm" href="/clients/">למידע לבודקי מכרזים ודוגמאות פרויקטים <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
       </div>
+
       <div class="clients-strip">
         <div class="client-badge">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+          <span class="client-badge__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span>
           <span>משרדי ממשלה ויחידות סמך</span>
         </div>
         <div class="client-badge">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+          <span class="client-badge__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></span>
           <span>מערכת הביטחון וגופים מסווגים</span>
         </div>
         <div class="client-badge">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+          <span class="client-badge__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>
           <span>בתי משפט ומשרדי עורכי דין</span>
         </div>
         <div class="client-badge">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span class="client-badge__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
           <span>אוניברסיטאות ומכוני מחקר</span>
         </div>
         <div class="client-badge">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span class="client-badge__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
           <span>תאגידים וחברות בינלאומיות</span>
         </div>
       </div>
-      <div style="margin-top: 1.75rem;">
-        <a class="btn btn--outline" href="/clients/">למידע לבודקי מכרזים ודוגמאות פרויקטים <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-      </div>
+
+      <ul class="home-logos-grid" aria-label="בין הגופים והארגונים שליווינו לאורך השנים">
+        <li class="client-logo-card client-logo-card--compact">
+          <div class="client-logo-card__img-wrap">
+            <img
+              src="/assets/clients/pmo.png"
+              width="140"
+              height="72"
+              loading="lazy"
+              decoding="async"
+              alt="לוגו משרד ראש הממשלה"
+            >
+          </div>
+          <span class="client-logo-card__name">משרד ראש הממשלה</span>
+        </li>
+        <li class="client-logo-card client-logo-card--compact">
+          <div class="client-logo-card__img-wrap">
+            <img
+              src="/assets/clients/mod.png"
+              width="140"
+              height="72"
+              loading="lazy"
+              decoding="async"
+              alt="לוגו משרד הביטחון"
+            >
+          </div>
+          <span class="client-logo-card__name">משרד הביטחון</span>
+        </li>
+        <li class="client-logo-card client-logo-card--compact">
+          <div class="client-logo-card__img-wrap">
+            <img
+              src="/assets/clients/mfa.png"
+              width="140"
+              height="72"
+              loading="lazy"
+              decoding="async"
+              alt="לוגו משרד החוץ"
+            >
+          </div>
+          <span class="client-logo-card__name">משרד החוץ</span>
+        </li>
+        <li class="client-logo-card client-logo-card--compact">
+          <div class="client-logo-card__img-wrap">
+            <img
+              src="/assets/clients/moj.png"
+              width="140"
+              height="72"
+              loading="lazy"
+              decoding="async"
+              alt="לוגו משרד המשפטים"
+            >
+          </div>
+          <span class="client-logo-card__name">משרד המשפטים</span>
+        </li>
+        <li class="client-logo-card client-logo-card--compact">
+          <div class="client-logo-card__img-wrap">
+            <img
+              src="/assets/clients/idf.png"
+              width="140"
+              height="72"
+              loading="lazy"
+              decoding="async"
+              alt="לוגו צה&quot;ל"
+            >
+          </div>
+          <span class="client-logo-card__name">צה&quot;ל</span>
+        </li>
+        <li class="client-logo-card client-logo-card--compact">
+          <div class="client-logo-card__img-wrap">
+            <img
+              src="/assets/clients/police.png"
+              width="140"
+              height="72"
+              loading="lazy"
+              decoding="async"
+              alt="לוגו משטרת ישראל"
+            >
+          </div>
+          <span class="client-logo-card__name">משטרת ישראל</span>
+        </li>
+        <li class="client-logo-card client-logo-card--compact">
+          <div class="client-logo-card__img-wrap">
+            <img
+              src="/assets/clients/tax.png"
+              width="140"
+              height="72"
+              loading="lazy"
+              decoding="async"
+              alt="לוגו רשות המסים בישראל"
+            >
+          </div>
+          <span class="client-logo-card__name">רשות המסים בישראל</span>
+        </li>
+        <li class="client-logo-card client-logo-card--compact">
+          <div class="client-logo-card__img-wrap">
+            <img
+              src="/assets/clients/btl.png"
+              width="140"
+              height="72"
+              loading="lazy"
+              decoding="async"
+              alt="לוגו המוסד לביטוח לאומי"
+            >
+          </div>
+          <span class="client-logo-card__name">המוסד לביטוח לאומי</span>
+        </li>
+        <li class="client-logo-card client-logo-card--compact">
+          <div class="client-logo-card__img-wrap">
+            <img
+              src="/assets/clients/iaa.png"
+              width="140"
+              height="72"
+              loading="lazy"
+              decoding="async"
+              alt="לוגו רשות שדות התעופה"
+            >
+          </div>
+          <span class="client-logo-card__name">רשות שדות התעופה</span>
+        </li>
+        <li class="client-logo-card client-logo-card--compact">
+          <div class="client-logo-card__img-wrap">
+            <img
+              src="/assets/clients/tau.png"
+              width="140"
+              height="72"
+              loading="lazy"
+              decoding="async"
+              alt="לוגו אוניברסיטת תל אביב"
+            >
+          </div>
+          <span class="client-logo-card__name">אוניברסיטת תל אביב</span>
+        </li>
+        <li class="client-logo-card client-logo-card--compact">
+          <div class="client-logo-card__img-wrap">
+            <img
+              src="/assets/clients/tlv.png"
+              width="140"
+              height="72"
+              loading="lazy"
+              decoding="async"
+              alt="לוגו עיריית תל אביב-יפו"
+            >
+          </div>
+          <span class="client-logo-card__name">עיריית תל אביב-יפו</span>
+        </li>
+        <li class="client-logo-card client-logo-card--compact">
+          <div class="client-logo-card__img-wrap">
+            <img
+              src="/assets/clients/jerusalem.png"
+              width="140"
+              height="72"
+              loading="lazy"
+              decoding="async"
+              alt="לוגו עיריית ירושלים"
+            >
+          </div>
+          <span class="client-logo-card__name">עיריית ירושלים</span>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- 5. Why AllText (3 Pillars) -->
+  <!-- 4. Why AllText (3 Balanced Pillars) -->
   <section class="section">
     <div class="container">
       <div class="section-header">
@@ -345,30 +510,39 @@
       </div>
       <div class="grid-3">
         <article class="card">
-          <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></div>
+          <div class="card__top">
+            <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></div>
+            <span class="card__num" aria-hidden="true">01</span>
+          </div>
           <h3>ניסיון מוכח מול גופים ציבוריים</h3>
-          <p>היכרות מלאה עם דרישות רכש ממשלתיות, עמידה בתנאי סף, הגשת פרוטוקולים רשמיים וניהול פרויקטים רב-לשוניים בהיקפים גדולים.</p>
+          <p class="card__body-last">היכרות מלאה עם דרישות רכש ממשלתיות, עמידה בתנאי סף, הגשת פרוטוקולים רשמיים וניהול פרויקטים רב-לשוניים בהיקפים גדולים.</p>
         </article>
         <article class="card">
-          <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <div class="card__top">
+            <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <span class="card__num" aria-hidden="true">02</span>
+          </div>
           <h3>סודיות ואבטחת מידע קפדנית</h3>
-          <p>ניסיון רב בעבודה מול יחידות מסווגות, ערכאות משפטיות וחברות מסחריות, תחת התחייבות מלאה לסודיות ובקרת הרשאות מחמירה.</p>
+          <p class="card__body-last">ניסיון רב בעבודה מול יחידות מסווגות, ערכאות משפטיות וחברות מסחריות, תחת התחייבות מלאה לסודיות ובקרת הרשאות מחמירה.</p>
         </article>
         <article class="card">
-          <div class="card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div class="card__top">
+            <div class="card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <span class="card__num" aria-hidden="true">03</span>
+          </div>
           <h3>זמינות גבוהה ומנהל פרויקט אישי</h3>
-          <p>מענה אנושי מהיר, עמידה מדויקת בלוחות זמנים קצרים ויכולת העמדת מתורגמנים ומתמללים בהתראה קצרה בארץ ובחו&quot;ל.</p>
+          <p class="card__body-last">מענה אנושי מהיר, עמידה מדויקת בלוחות זמנים קצרים ויכולת העמדת מתורגמנים ומתמללים בהתראה קצרה בארץ ובחו&quot;ל.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 6. Direct Contact CTA -->
+  <!-- 5. Direct Contact CTA -->
   
-  <section class="section">
+  <section class="section section--cta">
     <div class="container">
       <div class="cta-banner dark-surface">
-        <div>
+        <div class="cta-banner__copy">
           <h2>צריכים הצעת מחיר לתרגום מסמכים, מתורגמנות, תמלול או הנגשה?</h2>
           <p>שלחו לנו את פרטי הפרויקט או חייגו ישירות למוקד שלנו ונחזור אליכם עם הצעה מסודרת ולוח זמנים ברור.</p>
         </div>
@@ -383,18 +557,16 @@
 
   </main>
 
-  <!-- Site Footer (Light Airy Surface with Dark Blue & Orange Accents) -->
+  <!-- Site Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <div>
-          <a class="brand-logo" href="/" style="margin-bottom: 0.9rem;">
+        <div class="footer-brand">
+          <a class="brand-logo footer-brand__logo" href="/">
             <img class="brand-logo__img brand-logo__img--footer" src="/assets/logo-navy.png" width="160" height="45" alt="לוגו AllText — אולטקסט: תרגום מסמכים, מתורגמנות, הקלטה, תמלול, הקלדה והנגשה">
           </a>
-          <p style="margin-bottom: 0.5rem; color: var(--color-ink-900); font-weight: 700; font-size: 0.95rem;">
-            אולטקסט שירותי משרד מתקדמים בע&quot;מ
-          </p>
-          <p style="max-width: 26rem; color: var(--color-ink-700); font-size: 0.95rem;">
+          <p class="footer-brand__legal">אולטקסט שירותי משרד מתקדמים בע&quot;מ</p>
+          <p class="footer-brand__desc">
             שירותי תרגום מסמכים, מתורגמנות, הקלטה, תמלול, הקלדה והנגשה למשרדי ממשלה, מוסדות ציבור, משרדי עורכי דין וחברות בינלאומיות מאז 2006.
           </p>
         </div>
@@ -416,13 +588,13 @@
             <li><a href="tel:1700722227"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span class="ltr-text">1-700-722-227</span></a></li>
             <li><a href="https://wa.me/972722111102?text=%D7%A9%D7%9C%D7%95%D7%9D%20AllText%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> <span>072-211-1102 (וואטסאפ עסקי)</span></a></li>
             <li><a href="mailto:office@alltext.co.il"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> <span class="ltr-text">office@alltext.co.il</span></a></li>
-            <li><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> רחוב דרויאנוב 5, תל אביב-יפו, מיקוד 63143</span></li>
+            <li class="footer-address"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> <span>רחוב דרויאנוב 5, תל אביב-יפו, מיקוד 63143</span></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p style="margin: 0;">© <span data-current-year>2026</span> כל הזכויות שמורות לאולטקסט שירותי משרד מתקדמים בע&quot;מ (ח.פ. 514503713).</p>
+        <p class="footer-bottom__copy">© <span data-current-year>2026</span> כל הזכויות שמורות לאולטקסט שירותי משרד מתקדמים בע&quot;מ (ח.פ. 514503713).</p>
         <ul class="footer-legal-links" aria-label="מידע משפטי ונגישות">
           <li><a href="/accessibility/">הצהרת נגישות</a></li>
           <li><a href="/privacy/">מדיניות פרטיות</a></li>
