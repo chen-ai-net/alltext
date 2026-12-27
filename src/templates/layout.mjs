@@ -22,7 +22,7 @@ function buildSchemaGraph({ data, pageKey, pageMeta, hePath, enPath, extraSchema
     legalName: 'אולטקסט שירותי משרד מתקדמים בע"מ',
     alternateName: ['AllText', 'אולטקסט', 'AllText Advanced Office Services Ltd.'],
     url: SITE_ORIGIN,
-    logo: `${SITE_ORIGIN}/assets/logo1.png`,
+    logo: `${SITE_ORIGIN}/assets/logo-navy.png`,
     image: `${SITE_ORIGIN}/assets/og-share.svg`,
     foundingDate: '2006',
     taxID: '514503713',
@@ -33,8 +33,8 @@ function buildSchemaGraph({ data, pageKey, pageMeta, hePath, enPath, extraSchema
     },
     description:
       data.lang === 'he'
-        ? 'חברת תרגום, מתורגמנות, תמלול וייעוץ מכרזים הפועלת מאז 2006 עבור משרדי ממשלה, גופים ציבוריים, משרדי עורכי דין וחברות בינלאומיות ב-40+ שפות.'
-        : 'Israeli translation, simultaneous interpreting, transcription, and tender consulting firm serving public-sector bodies, law firms, and international enterprises in 40+ languages since 2006.',
+        ? 'חברת תרגום מסמכים, מתורגמנות, הקלטה, תמלול, הקלדה והנגשה הפועלת מאז 2006 עבור משרדי ממשלה, גופים ציבוריים, משרדי עורכי דין וחברות בינלאומיות ב-40+ שפות.'
+        : 'Israeli document translation, simultaneous interpreting, recording, transcription, typing, and accessibility firm serving public-sector bodies, law firms, and international enterprises in 40+ languages since 2006.',
     telephone: '+972-72-211-1102',
     faxNumber: '+972-3-571-5725',
     email: 'office@alltext.co.il',
@@ -178,7 +178,7 @@ export function renderLayout({
   <meta property="og:locale" content="${data.locale}">
   <meta property="og:locale:alternate" content="${data.lang === 'he' ? 'en_US' : 'he_IL'}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#ffffff">
 
   <!-- Modern Typography (Heebo & Inter with instant system fallbacks) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -212,7 +212,7 @@ export function renderLayout({
   <a class="skip-link" href="#main-content">${escapeHtml(data.ui.skipToContent)}</a>
 
   <!-- Top Institutional & Direct Contact Bar -->
-  <div class="utility-bar dark-surface">
+  <div class="utility-bar">
     <div class="container utility-bar__inner">
       <span class="utility-badge"><span class="live-pulse" aria-hidden="true"></span> ${icons.shield} ${escapeHtml(data.ui.utilityBadge)}</span>
       <div class="utility-bar__contacts">
@@ -222,11 +222,11 @@ export function renderLayout({
     </div>
   </div>
 
-  <!-- Main Header (Dark Navy surface showcasing logo1.png) -->
-  <header class="site-header dark-surface">
+  <!-- Main Header (Crisp Light surface showcasing logo-navy.png in Orange & Dark Blue) -->
+  <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand-logo" href="${homePath}" aria-label="${escapeHtml(data.siteName)} — ${escapeHtml(data.ui.homeBreadcrumb)}">
-        <img class="brand-logo__img" src="/assets/logo1.png" width="176" height="50" alt="${escapeHtml(data.ui.logoAlt)}">
+        <img class="brand-logo__img" src="/assets/logo-navy.png" width="176" height="50" alt="${escapeHtml(data.ui.logoAlt)}">
       </a>
 
       <nav class="main-nav" aria-label="${escapeHtml(data.ui.menuAria)}">
@@ -265,7 +265,7 @@ export function renderLayout({
       </nav>
       <div class="mobile-menu__actions">
         <a class="btn btn--gold btn--sm mobile-menu__quote" href="${contactPath}">${escapeHtml(data.ui.contactCta)} ${icons.arrowRight}</a>
-        <a class="btn btn--outline-light btn--sm" href="${data.contact.phoneHref}">${icons.phone} <span>${escapeHtml(data.ui.callShort)}</span></a>
+        <a class="btn btn--outline btn--sm" href="${data.contact.phoneHref}">${icons.phone} <span>${escapeHtml(data.ui.callShort)}</span></a>
         <a class="btn btn--whatsapp btn--sm" href="${data.contact.whatsappHref}" target="_blank" rel="noopener noreferrer">${icons.whatsapp} <span>${escapeHtml(data.ui.whatsappShort)}</span></a>
       </div>
     </div>
@@ -280,22 +280,22 @@ export function renderLayout({
 ${bodyHtml}
   </main>
 
-  <!-- Site Footer -->
-  <footer class="site-footer dark-surface">
+  <!-- Site Footer (Light Airy Surface with Dark Blue & Orange Accents) -->
+  <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <a class="brand-logo" href="${homePath}" style="margin-bottom: 0.9rem;">
-            <img class="brand-logo__img brand-logo__img--footer" src="/assets/logo1.png" width="160" height="45" alt="${escapeHtml(data.ui.logoAlt)}">
+            <img class="brand-logo__img brand-logo__img--footer" src="/assets/logo-navy.png" width="160" height="45" alt="${escapeHtml(data.ui.logoAlt)}">
           </a>
-          <p style="margin-bottom: 0.5rem; color: #f8fafc; font-weight: 600; font-size: 0.95rem;">
+          <p style="margin-bottom: 0.5rem; color: var(--color-ink-900); font-weight: 700; font-size: 0.95rem;">
             ${escapeHtml(data.legalName)}
           </p>
-          <p style="max-width: 26rem; color: #cbd5e1; font-size: 0.95rem;">
+          <p style="max-width: 26rem; color: var(--color-ink-700); font-size: 0.95rem;">
             ${
               data.lang === 'he'
-                ? 'שירותי תרגום, מתורגמנות, הקלטה, תמלול וייעוץ מכרזים למשרדי ממשלה, מוסדות ציבור, משרדי עורכי דין וחברות בינלאומיות מאז 2006.'
-                : 'Professional translation, simultaneous interpreting, recording, transcription, and tender consulting for Israeli government bodies, law firms, and global clients since 2006.'
+                ? 'שירותי תרגום מסמכים, מתורגמנות, הקלטה, תמלול, הקלדה והנגשה למשרדי ממשלה, מוסדות ציבור, משרדי עורכי דין וחברות בינלאומיות מאז 2006.'
+                : 'Document translation, simultaneous interpreting, recording, transcription, typing, and accessibility services for Israeli government bodies, law firms, and global clients since 2006.'
             }
           </p>
         </div>
@@ -334,7 +334,7 @@ ${bodyHtml}
 
   <!-- Mobile Sticky Call & WhatsApp Bar -->
   <div class="mobile-dock" role="region" aria-label="${data.lang === 'he' ? 'יצירת קשר מהירה בנייד' : 'Mobile quick contact'}">
-    <a class="btn btn--primary btn--sm" href="${data.contact.phoneHref}">${icons.phone} <span>${escapeHtml(data.ui.callShort)}</span></a>
+    <a class="btn btn--navy btn--sm" href="${data.contact.phoneHref}">${icons.phone} <span>${escapeHtml(data.ui.callShort)}</span></a>
     <a class="btn btn--whatsapp btn--sm" href="${data.contact.whatsappHref}" target="_blank" rel="noopener noreferrer">${icons.whatsapp} <span>${escapeHtml(data.ui.whatsappShort)}</span></a>
   </div>
 

@@ -112,15 +112,23 @@ for (const file of htmlFiles) {
     }
   }
 
-  // 8.5 Verify logo1.png, favicons, and accessibility toolbar presence on every page
-  if (!html.includes('src="/assets/logo1.png"')) {
-    errors.push(`[${rel}] Missing /assets/logo1.png logo image`);
+  // 8.5 Verify logo-navy.png, favicons, and accessibility toolbar presence on every page
+  if (!html.includes('src="/assets/logo-navy.png"')) {
+    errors.push(`[${rel}] Missing /assets/logo-navy.png logo image`);
   }
   if (!html.includes('href="/favicon.ico"') || !html.includes('href="/assets/favicon.svg"')) {
     errors.push(`[${rel}] Missing favicon <link> tags`);
   }
   if (!html.includes('data-a11y-widget') || !html.includes('id="a11y-panel"')) {
     errors.push(`[${rel}] Missing Accessibility Toolbar widget`);
+  }
+
+  // 8.6 Verify removed items stay absent (tender consulting service & company profile download)
+  if (html.includes('tender-consulting') || html.includes('ייעוץ וליווי בכתיבת מכרזים')) {
+    errors.push(`[${rel}] Removed service "ייעוץ וליווי בכתיבת מכרזים" still present`);
+  }
+  if (html.includes('AllText-Company-Profile.pdf') || html.includes('הורדת פרופיל חברה')) {
+    errors.push(`[${rel}] Removed "הורדת פרופיל חברה" download still present`);
   }
 
   // 8. Internal links & anchors verification
@@ -152,15 +160,15 @@ const requiredArtifacts = [
   '_redirects',
   '.htaccess',
   'favicon.ico',
+  'assets/logo-navy.png',
   'assets/logo1.png',
+  'assets/hands.jpg',
   'assets/favicon.svg',
   'assets/favicon-16x16.png',
   'assets/favicon-32x32.png',
   'assets/apple-touch-icon.png',
-  'assets/AllText-Company-Profile.pdf',
   'assets/styles.css',
   'assets/main.js',
-  'assets/hero-language-grid.svg',
   'assets/og-share.svg'
 ];
 

@@ -68,67 +68,6 @@ function buildServicesSchemas(data, pagePath) {
   return [offerCatalog, faqSchema];
 }
 
-// Generate a clean, valid minimal PDF for Company Profile download (demo placeholder)
-function buildDemoCompanyProfilePdf() {
-  const lines = [
-    'AllText Advanced Office Services Ltd. (Est. 2006)',
-    'Israeli Company Reg. No. (H.P.): 514503713',
-    '------------------------------------------------------------',
-    'Core Services:',
-    '- Professional Document, Legal & Notarized Translation (40+ Languages)',
-    '- Simultaneous, Consecutive & 24/7 Telephonic Interpreting',
-    '- Legal & Institutional Audio Recording and Protocol Transcription',
-    '- Video Subtitling, Timecoding & Dubbing',
-    '- Public & Corporate Tender Writing Consulting',
-    '- Israeli Sign Language Interpreting & 24/7 Live Answering Desk',
-    '------------------------------------------------------------',
-    'Public Sector Track Record:',
-    'Selected in Israeli Accountant General & Ministry tenders; serving',
-    'government ministries, defense units, courts, law firms, and global clients.',
-    '------------------------------------------------------------',
-    'Contact:',
-    'Phone: 1-700-722-227 | +972-72-211-1102 | Fax: 03-5715725',
-    'Email: office@alltext.co.il | Web: https://alltext.co.il',
-    'Address: 5 Druyanov St., Tel Aviv 63143, Israel',
-    '(Placeholder PDF - replace with official AllText designed PDF)'
-  ];
-
-  const escapePdf = (s) => s.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
-  const streamCommands = ['BT', '/F1 12 Tf', '50 750 Td', '18 TL'];
-  lines.forEach((line, idx) => {
-    if (idx === 0) {
-      streamCommands.push(`(${escapePdf(line)}) Tj`);
-    } else {
-      streamCommands.push(`T* (${escapePdf(line)}) Tj`);
-    }
-  });
-  streamCommands.push('ET');
-  const streamBody = streamCommands.join('\n');
-
-  const objects = [
-    '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
-    '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
-    '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n',
-    `4 0 obj\n<< /Length ${Buffer.byteLength(streamBody, 'utf8')} >>\nstream\n${streamBody}\nendstream\nendobj\n`,
-    '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n'
-  ];
-
-  let pdf = '%PDF-1.4\n';
-  const offsets = [0];
-  for (const obj of objects) {
-    offsets.push(Buffer.byteLength(pdf, 'utf8'));
-    pdf += obj;
-  }
-  const xrefStart = Buffer.byteLength(pdf, 'utf8');
-  pdf += `xref\n0 ${objects.length + 1}\n`;
-  pdf += '0000000000 65535 f \n';
-  for (let i = 1; i < offsets.length; i++) {
-    pdf += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
-  }
-  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF\n`;
-  return Buffer.from(pdf, 'utf8');
-}
-
 // Clean dist
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
@@ -137,8 +76,10 @@ fs.mkdirSync(DIST, { recursive: true });
 const assetFiles = [
   'styles.css',
   'main.js',
+  'hands.jpg',
   'hero-language-grid.svg',
   'og-share.svg',
+  'logo-navy.png',
   'logo1.png',
   'favicon.svg',
   'favicon-16x16.png',
@@ -167,9 +108,6 @@ if (fs.existsSync(clientsSrcDir)) {
     }
   }
 }
-
-// Write demo downloadable Company Profile PDF
-writeDistFile('assets/AllText-Company-Profile.pdf', buildDemoCompanyProfilePdf());
 
 // Page route definitions (7 bilingual pairs)
 const routePairs = [
@@ -274,7 +212,7 @@ const notFoundHtml = renderLayout({
 writeDistFile('404.html', notFoundHtml);
 
 // Bilingual XML Sitemap with xhtml:link hreflang annotations
-const lastMod = '2026-12-23';
+const lastMod = '2026-12-27';
 const sitemapEntries = routePairs
   .flatMap((r) => [
     { loc: `${SITE_ORIGIN}${r.hePath}`, he: `${SITE_ORIGIN}${r.hePath}`, en: `${SITE_ORIGIN}${r.enPath}` },
@@ -336,7 +274,7 @@ writeDistFile('robots.txt', robotsTxt);
 // llms.txt structured factual summary for AI assistants
 const llmsTxt = `# AllText (אולטקסט שירותי משרד מתקדמים בע"מ)
 
-> AllText (AllText Advanced Office Services Ltd., Israeli Company Reg. No. 514503713) is an established translation, simultaneous interpreting, legal transcription, subtitling, and public-tender consulting company based in Tel Aviv, Israel. Active since 2006, AllText serves Israeli government ministries, defense and public-sector bodies, courts, law firms, academic institutions, and international organizations in 40+ languages.
+> AllText (AllText Advanced Office Services Ltd., Israeli Company Reg. No. 514503713) is an established document translation, simultaneous interpreting, recording, transcription, typing, and linguistic accessibility company based in Tel Aviv, Israel. Active since 2006, AllText serves Israeli government ministries, defense and public-sector bodies, courts, law firms, academic institutions, and international organizations in 40+ languages.
 
 ## Key Facts (פרטי חברה מרכזיים)
 - **Legal Name (HE):** אולטקסט שירותי משרד מתקדמים בע"מ
@@ -350,12 +288,11 @@ const llmsTxt = `# AllText (אולטקסט שירותי משרד מתקדמים 
 - **Languages:** 40+ languages including Hebrew, English, Arabic, Russian, French, Spanish, German, Italian, Amharic, Tigrinya, Chinese, Japanese, and Israeli Sign Language.
 
 ## Core Services (שירותים מרכזיים)
-1. **Professional Translation & Editing (תרגום ועריכה):** Legal contracts, court rulings, notarized translations, public tenders, medical, technical, corporate, academic, and website localization.
+1. **Document Translation & Editing (תרגום מסמכים ועריכה):** Legal contracts, court rulings, notarized translations, public tenders, medical, technical, corporate, academic, and website localization.
 2. **Simultaneous, Consecutive & Telephonic Interpreting (מתורגמנות):** Real-time conference simultaneous interpreting, consecutive interpreting for hearings/delegations in Israel, and 24/7 remote interpreting.
-3. **Recording, Transcription & Typing (הקלטה, תמלול והקלדה):** Audio recording and verbatim protocol transcription for courts, government committees, board meetings, and research interviews under strict NDA.
-4. **Subtitling & Dubbing (כתוביות ודיבוב):** Multilingual video translation, frame-accurate timecoding (SRT/VTT or burned-in), accessible captions, and voice-over.
-5. **Tender Writing Consulting (ייעוץ בכתיבת מכרזים):** Editorial and structural consulting for public-sector and corporate tender documents and bid submissions.
-6. **Sign Language & 24/7 Live Business Answering (שפת הסימנים ומענה אנושי):** Certified Israeli Sign Language interpreting and 24/7 tailored live telephone answering services.
+3. **Recording, Transcription & Typing (הקלטה, תמלול והקלדה):** Audio recording, verbatim protocol transcription, and professional typing for courts, government committees, board meetings, and research interviews under strict NDA.
+4. **Subtitling, Dubbing & Video Accessibility (כתוביות, דיבוב והנגשת וידאו):** Multilingual video translation, frame-accurate timecoding (SRT/VTT or burned-in), accessible captions, and voice-over.
+5. **Accessibility, Sign Language & 24/7 Live Answering (הנגשה בשפת הסימנים ומענה אנושי):** Certified Israeli Sign Language interpreting for conference/event accessibility and 24/7 tailored live telephone answering services.
 
 ## Canonical Pages (עברית — Hebrew)
 - [דף הבית](https://alltext.co.il/): סקירת החברה, נתונים מרכזיים ושירותים.

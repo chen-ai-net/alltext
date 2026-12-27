@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#0F172A"/>
-  <!-- "A" in AllText Amber Gold (#FFA800) -->
-  <path d="M9.5 44L19.5 16H26.2L36.2 44H29.6L27.7 38H17.9L16 44H9.5ZM19.5 32.8H26.1L22.8 22.3L19.5 32.8Z" fill="#FFA800"/>
+  <rect width="64" height="64" rx="14" fill="#15325B"/>
+  <!-- "A" in AllText Warm Orange (#F27816) -->
+  <path d="M9.5 44L19.5 16H26.2L36.2 44H29.6L27.7 38H17.9L16 44H9.5ZM19.5 32.8H26.1L22.8 22.3L19.5 32.8Z" fill="#F27816"/>
   <!-- "T" in Crisp White (#FFFFFF) -->
   <path d="M42.8 21.4H35.2V16H56.6V21.4H49V44H42.8V21.4Z" fill="#FFFFFF"/>
-  <!-- Signature Golden Swoosh underneath -->
-  <path d="M16 49.5C26 54.2 41 54.2 53.5 50.2C42.5 51.8 28 51.5 16 49.5Z" fill="#FFA800" stroke="#FFA800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Signature Warm Orange Swoosh underneath -->
+  <path d="M16 49.5C26 54.2 41 54.2 53.5 50.2C42.5 51.8 28 51.5 16 49.5Z" fill="#F27816" stroke="#F27816" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

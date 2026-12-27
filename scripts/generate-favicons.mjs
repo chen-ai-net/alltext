@@ -83,10 +83,10 @@ function sampleIcon(u, v) {
     return [0, 0, 0, 0]; // transparent corner
   }
 
-  // Default background: #0F172A -> [15, 23, 42, 255]
-  let color = [15, 23, 42, 255];
+  // Default background: Deep Dark Blue #15325B -> [21, 50, 91, 255]
+  let color = [21, 50, 91, 255];
 
-  // 2. Letter "A" in Amber Gold (#FFA800 -> [255, 168, 0, 255])
+  // 2. Letter "A" in Warm Brand Orange (#F27816 -> [242, 120, 22, 255])
   // Left leg: (13.5, 42.5) -> (22.5, 18.5), Right leg: (22.5, 18.5) -> (31.5, 42.5), Crossbar: (16.8, 34.5) -> (28.2, 34.5)
   const inABounds = v >= 16 && v <= 44.5 && u >= 9.5 && u <= 35.5;
   if (inABounds) {
@@ -95,7 +95,7 @@ function sampleIcon(u, v) {
     const dBar = v >= 32.1 && v <= 36.7 && u >= 16.5 && u <= 28.5 ? 0 : 99;
     const topCap = v >= 16 && v <= 20.5 && u >= 19.6 && u <= 25.4 ? 0 : 99;
     if ((dLeft <= 2.95 || dRight <= 2.95 || dBar === 0 || topCap === 0) && v >= 16 && v <= 44) {
-      color = [255, 168, 0, 255];
+      color = [242, 120, 22, 255];
     }
   }
 
@@ -106,14 +106,14 @@ function sampleIcon(u, v) {
     color = [255, 255, 255, 255];
   }
 
-  // 4. Golden Swoosh underneath (#FFA800)
+  // 4. Warm Orange Swoosh underneath (#F27816)
   // Smooth arc from u=15..53 around v = 50 + 2.6 * sin((u-15)/38 * PI)
   if (u >= 14.5 && u <= 53.5) {
     const t = (u - 14.5) / 39;
     const centerV = 49.4 + 3.0 * Math.sin(t * Math.PI);
     const halfThick = 1.9 * Math.sin(t * Math.PI * 0.92 + 0.12);
     if (Math.abs(v - centerV) <= halfThick) {
-      color = [255, 168, 0, 255];
+      color = [242, 120, 22, 255];
     }
   }
 

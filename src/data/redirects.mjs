@@ -26,7 +26,7 @@ export const legacyRedirects = [
   ['/שירותי-קלדנות', '/services/#recording-transcription'],
   ['/הקלטת-דיונים', '/services/#recording-transcription'],
   ['/כתוביות-ודיבוב', '/services/#subtitling-dubbing'],
-  ['/ייעוץ-בכתיבת-מכרזים', '/services/#tender-consulting'],
+  ['/ייעוץ-בכתיבת-מכרזים', '/services/'],
   ['/מענה-אנושי-לעסקים', '/services/#additional-services'],
   ['/תרגום-לשפת-הסימנים', '/services/#additional-services'],
   // Legacy blog / articles category -> /services/

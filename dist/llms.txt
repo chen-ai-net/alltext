@@ -1,6 +1,6 @@
 # AllText (אולטקסט שירותי משרד מתקדמים בע"מ)
 
-> AllText (AllText Advanced Office Services Ltd., Israeli Company Reg. No. 514503713) is an established translation, simultaneous interpreting, legal transcription, subtitling, and public-tender consulting company based in Tel Aviv, Israel. Active since 2006, AllText serves Israeli government ministries, defense and public-sector bodies, courts, law firms, academic institutions, and international organizations in 40+ languages.
+> AllText (AllText Advanced Office Services Ltd., Israeli Company Reg. No. 514503713) is an established document translation, simultaneous interpreting, recording, transcription, typing, and linguistic accessibility company based in Tel Aviv, Israel. Active since 2006, AllText serves Israeli government ministries, defense and public-sector bodies, courts, law firms, academic institutions, and international organizations in 40+ languages.
 
 ## Key Facts (פרטי חברה מרכזיים)
 - **Legal Name (HE):** אולטקסט שירותי משרד מתקדמים בע"מ
@@ -14,12 +14,11 @@
 - **Languages:** 40+ languages including Hebrew, English, Arabic, Russian, French, Spanish, German, Italian, Amharic, Tigrinya, Chinese, Japanese, and Israeli Sign Language.
 
 ## Core Services (שירותים מרכזיים)
-1. **Professional Translation & Editing (תרגום ועריכה):** Legal contracts, court rulings, notarized translations, public tenders, medical, technical, corporate, academic, and website localization.
+1. **Document Translation & Editing (תרגום מסמכים ועריכה):** Legal contracts, court rulings, notarized translations, public tenders, medical, technical, corporate, academic, and website localization.
 2. **Simultaneous, Consecutive & Telephonic Interpreting (מתורגמנות):** Real-time conference simultaneous interpreting, consecutive interpreting for hearings/delegations in Israel, and 24/7 remote interpreting.
-3. **Recording, Transcription & Typing (הקלטה, תמלול והקלדה):** Audio recording and verbatim protocol transcription for courts, government committees, board meetings, and research interviews under strict NDA.
-4. **Subtitling & Dubbing (כתוביות ודיבוב):** Multilingual video translation, frame-accurate timecoding (SRT/VTT or burned-in), accessible captions, and voice-over.
-5. **Tender Writing Consulting (ייעוץ בכתיבת מכרזים):** Editorial and structural consulting for public-sector and corporate tender documents and bid submissions.
-6. **Sign Language & 24/7 Live Business Answering (שפת הסימנים ומענה אנושי):** Certified Israeli Sign Language interpreting and 24/7 tailored live telephone answering services.
+3. **Recording, Transcription & Typing (הקלטה, תמלול והקלדה):** Audio recording, verbatim protocol transcription, and professional typing for courts, government committees, board meetings, and research interviews under strict NDA.
+4. **Subtitling, Dubbing & Video Accessibility (כתוביות, דיבוב והנגשת וידאו):** Multilingual video translation, frame-accurate timecoding (SRT/VTT or burned-in), accessible captions, and voice-over.
+5. **Accessibility, Sign Language & 24/7 Live Answering (הנגשה בשפת הסימנים ומענה אנושי):** Certified Israeli Sign Language interpreting for conference/event accessibility and 24/7 tailored live telephone answering services.
 
 ## Canonical Pages (עברית — Hebrew)
 - [דף הבית](https://alltext.co.il/): סקירת החברה, נתונים מרכזיים ושירותים.

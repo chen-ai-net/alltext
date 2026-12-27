@@ -4,7 +4,7 @@ export const contentEn = {
   locale: 'en_US',
   siteName: 'AllText',
   legalName: 'AllText Advanced Office Services Ltd.',
-  tagline: 'Translation, Interpreting & Transcription',
+  tagline: 'Document Translation, Interpreting, Recording, Transcription, Typing & Accessibility',
   companyReg: '514503713',
   foundedYear: '2006',
   incorporatedYear: '2010',
@@ -25,7 +25,7 @@ export const contentEn = {
 
   ui: {
     skipToContent: 'Skip to main content',
-    logoAlt: 'AllText Logo — Translation, Interpreting & Transcription',
+    logoAlt: 'AllText Logo — Document Translation, Interpreting, Transcription & Accessibility',
     utilityBadge: 'Trusted Israeli Language & Public-Sector Supplier Since 2006',
     switchLangLabel: 'עברית',
     switchLangAria: 'מעבר לגרסה העברית של עמוד זה',
@@ -80,10 +80,10 @@ export const contentEn = {
     {
       id: 'translation-editing',
       icon: 'translation',
-      title: 'Professional Translation & Editing',
+      title: 'Document Translation & Professional Editing',
       shortDesc: 'Accurate translation and expert editing of legal, regulatory, medical, technical, corporate, and academic documents across 40+ languages, including notarized certifications.',
       fullDesc:
-        'We deliver domain-specific translation and bilingual editing performed by native-speaking subject-matter specialists. Projects cover contracts, court rulings, public tenders, financial statements, technical manuals, websites, and official certificates prepared for Israeli or international notarization.',
+        'We deliver domain-specific document translation and bilingual editing performed by native-speaking subject-matter specialists. Projects cover contracts, court rulings, public tenders, financial statements, technical manuals, websites, and official certificates prepared for Israeli or international notarization.',
       tags: ['Legal & Notarized Translation', 'Hebrew ↔ English Specialists', 'Technical & Medical', '40+ Languages']
     },
     {
@@ -99,51 +99,50 @@ export const contentEn = {
       id: 'recording-transcription',
       icon: 'transcription',
       title: 'Recording, Transcription & Typing',
-      shortDesc: 'High-accuracy audio recording and verbatim protocol transcription for legal proceedings, board meetings, hearings, and academic research.',
+      shortDesc: 'High-accuracy audio recording, verbatim protocol transcription, and professional typing for legal proceedings, board meetings, hearings, and academic research.',
       fullDesc:
-        'End-to-end audio capture and meticulous transcription in Hebrew, English, and additional languages for ministries, municipalities, courts, law firms, and universities. Our team handles complex multi-speaker recordings and delivers formatted official transcripts under strict confidentiality.',
-      tags: ['Official Protocols', 'Court & Legal Transcription', 'On-Site Audio Recording', 'Strict NDA Compliance']
+        'End-to-end audio capture, meticulous transcription, and professional typing in Hebrew, English, and additional languages for ministries, municipalities, courts, law firms, and universities. Our team handles complex multi-speaker recordings and delivers formatted official transcripts under strict confidentiality.',
+      tags: ['Official Protocols', 'Legal Transcription & Typing', 'On-Site Audio Recording', 'Strict NDA Compliance']
     },
     {
       id: 'subtitling-dubbing',
       icon: 'subtitles',
-      title: 'Subtitling, Timecoding & Dubbing',
-      shortDesc: 'Multilingual subtitling, captioning, and voice-over localization for corporate training, lectures, conferences, and digital media.',
+      title: 'Subtitling, Dubbing & Video Accessibility',
+      shortDesc: 'Multilingual subtitling, accessible captioning, and voice-over localization for corporate training, lectures, conferences, and digital media.',
       fullDesc:
-        'Complete video localization for enterprises, public institutions, and academic organizations. Deliverables include source transcription, idiomatic screen translation, frame-accurate timecoding (SRT/VTT or burned-in subtitles), accessible captions, and professional voice-over or dubbing.',
-      tags: ['Hebrew & Multilingual Subtitles', 'SRT / VTT & Burned-In', 'Accessible Captions', 'Voice-Over & Dubbing']
-    },
-    {
-      id: 'tender-consulting',
-      icon: 'tenders',
-      title: 'Tender Writing & Proposal Consulting',
-      shortDesc: 'Structured linguistic and editorial consulting for organizations preparing or responding to Israeli public-sector and international tenders.',
-      fullDesc:
-        'Drawing on nearly two decades of experience with Israeli government procurement and complex institutional bids, we assist organizations in structuring, editing, and translating tender documentation and bid responses to ensure terminological consistency and compliance clarity.',
-      tags: ['Israeli Public Tenders', 'Bilingual Bid Editing', 'Terminology & Compliance']
+        'Complete video accessibility and localization for enterprises, public institutions, and academic organizations. Deliverables include source transcription, idiomatic screen translation, frame-accurate timecoding (SRT/VTT or burned-in subtitles), accessible captions, and professional voice-over or dubbing.',
+      tags: ['Video Accessibility & Captions', 'Hebrew & Multilingual Subtitles', 'SRT / VTT & Burned-In', 'Voice-Over & Dubbing']
     },
     {
       id: 'additional-services',
       icon: 'additional',
-      title: 'Sign Language & 24/7 Live Business Answering',
-      shortDesc: 'Certified Israeli Sign Language interpreting for public events alongside dedicated 24/7 live bilingual reception and answering services.',
+      title: 'Accessibility, Sign Language & 24/7 Live Answering',
+      shortDesc: 'Conference and public accessibility via certified Israeli Sign Language interpreting alongside dedicated 24/7 live bilingual business answering.',
       fullDesc:
-        'Complementary accessibility and operational communication services: certified sign-language and lip-reading interpreters for official ceremonies, broadcasts, and public service counters, as well as a 24/7 human telephone answering desk tailored to organizational scripts.',
-      tags: ['Sign Language Interpreting', '24/7 Human Answering Desk', 'Advanced Office Services']
+        'Complementary linguistic accessibility and operational communication services: certified sign-language and lip-reading interpreters for official conferences, ceremonies, broadcasts, and public service counters, as well as a 24/7 human telephone answering desk tailored to organizational scripts.',
+      tags: ['Event & Conference Accessibility', 'Sign Language Interpreting', '24/7 Human Answering Desk']
     }
   ],
 
   pages: {
     home: {
-      metaTitle: 'AllText | Hebrew & Multilingual Translation, Interpreting & Transcription in Israel',
+      metaTitle: 'AllText | Document Translation, Interpreting, Transcription & Accessibility in Israel',
       metaDescription:
-        'AllText (Tel Aviv, est. 2006) provides professional Hebrew and multilingual translation, simultaneous interpreting, and transcription for public-sector bodies and global enterprises.',
+        'AllText (Tel Aviv, est. 2006) provides document translation, simultaneous interpreting, recording, transcription, typing, and accessibility for public-sector bodies and global enterprises.',
       eyebrow: 'AllText Advanced Office Services Ltd. · Tel Aviv · Est. 2006',
-      h1: 'Hebrew & Multilingual Translation, Interpreting, and Transcription Services',
+      h1: 'Document Translation, Interpreting, Recording, Transcription, Typing & Accessibility',
       heroSentence:
-        'AllText is an established Israeli language partner serving government ministries, law firms, and international organizations in 40+ languages with uncompromising accuracy and confidentiality.',
+        'AllText is an established Israeli language and accessibility partner serving government ministries, law firms, and international organizations in 40+ languages with uncompromising accuracy and confidentiality.',
+      heroPillars: [
+        { label: 'Document Translation', anchor: 'translation-editing' },
+        { label: 'Interpreting', anchor: 'interpreting' },
+        { label: 'Recording, Transcription & Typing', anchor: 'recording-transcription' },
+        { label: 'Accessibility & Sign Language', anchor: 'additional-services' }
+      ],
       heroAlt:
-        'Abstract diagram illustrating Hebrew and English certified translation cards, live interpreting soundwaves, and AllText global language coverage',
+        'Diverse joined hands symbolizing human connection, multicultural collaboration, and global language accessibility at AllText',
+      heroVisualBadge: '40+ Languages · Est. 2006',
+      heroVisualCaption: 'Connecting people, languages, and organizations worldwide',
       heroTrust: [
         'Israeli Co. Reg. 514503713',
         'Proven Government Supplier',
@@ -209,6 +208,7 @@ export const contentEn = {
       h1: 'An Established Israeli Language Partner for Government & Global Business',
       lead: 'Operating since 2006 from Tel Aviv, AllText delivers institutional-grade translation, interpreting, recording, and transcription services to Israeli public bodies and international clients.',
       storyTitle: 'Our Story',
+      storyImageAlt: 'Diverse hands joined together representing AllText multilingual teamwork and cross-cultural communication',
       storyParagraphs: [
         'AllText began operations in 2006 and incorporated in 2010 as AllText Advanced Office Services Ltd. (Company Registration No. 514503713) with a clear mission: providing organizations in Israel and abroad with dependable, high-precision language and documentation services.',
         'Over nearly two decades, we have built a vetted network of native-speaking translators, editors, simultaneous interpreters, and legal transcriptionists specializing in law, government regulation, defense, medicine, engineering, finance, and academia.',
@@ -230,7 +230,7 @@ export const contentEn = {
         {
           year: '2014–2020',
           title: 'Expansion Across Defense, Legal & Public Tenders',
-          text: 'Awarded additional public and private tenders, supporting Ministry of Defense units, courts, sign-language accessibility, and tender consulting.'
+          text: 'Awarded additional public and private tenders, supporting Ministry of Defense units, courts, and expanding sign-language and conference accessibility.'
         },
         {
           year: '2021–Present',
@@ -275,9 +275,9 @@ export const contentEn = {
     },
 
     services: {
-      metaTitle: 'Services | Translation, Simultaneous Interpreting & Transcription — AllText',
+      metaTitle: 'Services | Document Translation, Interpreting, Transcription & Accessibility — AllText',
       metaDescription:
-        'Explore AllText services in Israel and worldwide: Hebrew & 40+ language document translation, notarized legal translation, simultaneous interpreting, transcription, and subtitling.',
+        'Explore AllText services in Israel and worldwide: Hebrew & 40+ language document translation, simultaneous interpreting, recording, transcription, typing, subtitling, and accessibility.',
       eyebrow: 'Our Services',
       h1: 'Language, Interpreting & Documentation Services Under One Roof',
       lead: 'Every service is tailored to the accuracy, confidentiality, and formatting standards required by government authorities, courts, and international enterprises.',
@@ -314,7 +314,7 @@ export const contentEn = {
     clients: {
       metaTitle: 'Clients, Projects & Public-Sector Procurement Info | AllText',
       metaDescription:
-        'Official company profile and vendor verification data for AllText Advanced Office Services Ltd. (Reg. 514503713), client sectors, and representative projects.',
+        'Vendor verification data for AllText Advanced Office Services Ltd. (Reg. 514503713), public-sector client logos, sectors, and representative projects.',
       eyebrow: 'Clients & Procurement',
       h1: 'Client Sectors, Selected Projects & Public-Sector Vendor Profile',
       lead: 'Designed for procurement teams, tender evaluators, and international partners reviewing AllText’s credentials, corporate registration, and project experience.',
@@ -406,8 +406,6 @@ export const contentEn = {
           { label: 'Tax & Regulatory Compliance', value: 'Valid Israeli Bookkeeping & Withholding Tax Certificates' },
           { label: 'Registered Office', value: '5 Druyanov St., Tel Aviv 63143, Israel' }
         ],
-        downloadLabel: 'Download Company Profile (PDF)',
-        downloadFile: '/assets/AllText-Company-Profile.pdf',
         tenderContactTitle: 'Tenders & Institutional Accounts Contact',
         tenderContactRole: 'Public Tenders & Institutional Desk — AllText',
         tenderContactNote: 'For vendor onboarding documents, compliance certificates, or tender inquiries:'

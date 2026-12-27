@@ -28,13 +28,21 @@ export function renderHomePage(data) {
   const contactPath = data.lang === 'he' ? '/contact/' : '/en/contact/';
 
   return `
-  <!-- 1. Hero (Single Clean Visual, No Slider) -->
+  <!-- 1. Hero (Light Surface + Core Service Pillars + AllText Diverse Hands Photo) -->
   <section class="hero">
     <div class="container hero__grid">
       <div>
         <span class="eyebrow">${escapeHtml(p.eyebrow)}</span>
         <h1>${escapeHtml(p.h1)}</h1>
         <p class="lead">${escapeHtml(p.heroSentence)}</p>
+        <ul class="hero__pillars" aria-label="${data.lang === 'he' ? 'תחומי שירות מרכזיים' : 'Core service pillars'}">
+          ${p.heroPillars
+            .map(
+              (pil) =>
+                `<li><a class="hero__pillar-pill" href="${servicesPath}#${pil.anchor}">${escapeHtml(pil.label)}</a></li>`
+            )
+            .join('\n          ')}
+        </ul>
         <div class="hero__actions">
           <a class="btn btn--primary" href="${contactPath}">${escapeHtml(data.ui.contactCta)} ${icons.arrowRight}</a>
           <a class="btn btn--whatsapp" href="${data.contact.whatsappHref}" target="_blank" rel="noopener noreferrer">${icons.whatsapp} <span>${escapeHtml(data.ui.whatsappCta)}</span></a>
@@ -47,7 +55,13 @@ export function renderHomePage(data) {
         </div>
       </div>
       <div class="hero__visual">
-        <img src="/assets/hero-language-grid.svg" width="640" height="460" alt="${escapeHtml(p.heroAlt)}">
+        <div class="hero__visual-frame">
+          <img src="/assets/hands.jpg" width="2000" height="696" fetchpriority="high" decoding="async" alt="${escapeHtml(p.heroAlt)}">
+        </div>
+        <div class="hero__visual-caption">
+          <span class="hero__visual-badge">${escapeHtml(p.heroVisualBadge)}</span>
+          <span class="hero__visual-text">${escapeHtml(p.heroVisualCaption)}</span>
+        </div>
       </div>
     </div>
   </section>
@@ -159,11 +173,16 @@ export function renderAboutPage(data) {
     </div>
   </section>
 
-  <!-- Company Story -->
+  <!-- Company Story + Signature Diverse Hands Visual -->
   <section class="section">
-    <div class="container prose" style="margin-inline: 0;">
-      <h2>${escapeHtml(p.storyTitle)}</h2>
-      ${p.storyParagraphs.map((para) => `<p>${escapeHtml(para)}</p>`).join('\n      ')}
+    <div class="container story-grid">
+      <div class="prose" style="margin-inline: 0;">
+        <h2>${escapeHtml(p.storyTitle)}</h2>
+        ${p.storyParagraphs.map((para) => `<p>${escapeHtml(para)}</p>`).join('\n        ')}
+      </div>
+      <div class="story-media">
+        <img src="/assets/hands.jpg" width="2000" height="696" loading="lazy" decoding="async" alt="${escapeHtml(p.storyImageAlt)}">
+      </div>
     </div>
   </section>
 
@@ -399,13 +418,6 @@ export function renderClientsPage(data) {
             )
             .join('\n          ')}
         </dl>
-
-        <div style="margin-block: 1.5rem;">
-          <a class="btn btn--primary" href="${p.dossier.downloadFile}" download>
-            ${icons.download}
-            <span>${escapeHtml(p.dossier.downloadLabel)}</span>
-          </a>
-        </div>
 
         <hr style="border: 0; border-top: 1px solid var(--color-border); margin-block: 2rem;">
 
