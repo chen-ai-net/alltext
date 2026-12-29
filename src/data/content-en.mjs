@@ -67,6 +67,7 @@ export const contentEn = {
     { key: 'home', label: 'Home', path: '/en/' },
     { key: 'about', label: 'About', path: '/en/about/' },
     { key: 'services', label: 'Services', path: '/en/services/' },
+    { key: 'ai', label: 'AI Solutions', path: '/en/ai-solutions/' },
     { key: 'clients', label: 'Clients & Projects', path: '/en/clients/' },
     { key: 'contact', label: 'Contact', path: '/en/contact/' }
   ],
@@ -573,6 +574,219 @@ export const contentEn = {
           ]
         }
       ]
+    },
+
+    ai: {
+      metaTitle: 'Managed AI & Human-in-the-Loop Solutions | Meeting Summaries, Translation & Live Captions — AllText',
+      metaDescription:
+        'Managed hybrid AI language services by AllText in Israel: smart Hebrew & multilingual meeting transcription and executive summaries, expert-edited AI translation, and live video captions.',
+      eyebrow: 'Managed Hybrid Service · Secure AI + AllText Human Linguistic QA',
+      h1: 'AI Speed. Human Linguistic Accountability.',
+      h1Lead: 'AI Speed.',
+      h1Accent: 'Human Linguistic Accountability.',
+      lead:
+        'AllText combines closed-environment AI speech and translation engines with our veteran team of human transcribers, native translators, and editors—delivering verified board protocols, action-item summaries, high-volume document translations, and live video captions faster and more cost-effectively.',
+      trustBadges: [
+        'Fully managed — zero software setup required',
+        'Human expert verification on every deliverable',
+        'Closed environment — zero public model training'
+      ],
+      pipeline: {
+        eyebrow: 'The AllText Managed Hybrid Workflow',
+        title: 'You share the recording, document, or meeting link — our specialists handle the rest',
+        stages: [
+          {
+            step: '01',
+            icon: 'lock',
+            title: 'Confidential Intake & Custom Glossary',
+            text: 'Secure transfer of audio recordings, source files, or video-conference links under strict NDA, aligned with your organizational terminology.'
+          },
+          {
+            step: '02',
+            icon: 'ai',
+            title: 'Domain-Tuned Closed AI Processing',
+            text: 'Multi-speaker Hebrew & multilingual speech recognition, structured decision extraction, or neural translation inside private enterprise environments.'
+          },
+          {
+            step: '03',
+            icon: 'userCheck',
+            title: 'Human-in-the-Loop Editorial Sign-Off',
+            text: 'AllText’s specialist editors verify low-confidence passages, acronyms, speaker attribution, and domain terminology before final delivery.'
+          }
+        ],
+        stats: [
+          { value: '60%', label: 'Average turnaround reduction vs. manual-only workflows' },
+          { value: '100%', label: 'Human editorial QA before final sign-off' },
+          { value: '40+', label: 'Languages for translation, transcription & live captions' },
+          { value: 'Since 2006', label: 'Trusted by Israeli ministries, courts & enterprises' }
+        ]
+      },
+      solutionsSection: {
+        eyebrow: 'Three Core Hybrid Solutions',
+        title: 'Where Secure AI + Veteran Linguists Deliver Immediate Value',
+        lead: 'Every engagement is coordinated end-to-end by a dedicated AllText project manager in Tel Aviv—tailored to your required accuracy tier, template, and deadline.',
+        deliverablesLabel: 'Key Deliverables:'
+      },
+      solutions: [
+        {
+          id: 'ai-protocols',
+          icon: 'transcription',
+          audience: 'For Corporate Boards, Committees, Municipalities & Law Firms',
+          title: 'Smart Meeting Transcription, Protocols & Executive Summaries',
+          desc:
+            'Turn complex board sessions, committee hearings, and hybrid discussions into ready-to-distribute official documentation. Our AI pipeline separates speakers and drafts structured minutes in spoken Hebrew and major global languages, while AllText’s senior transcription editors verify acronyms, names, and critical resolutions.',
+          deliverables: [
+            'Verified full transcript with accurate speaker attribution and optional timestamps.',
+            'Structured executive summary highlighting key topics, formal decisions, and assigned action items.',
+            'Formatted directly into your organization’s or municipality’s official protocol template.',
+            'Reliable handling of fast-paced spoken Hebrew, bilingual terminology, and hybrid room/remote audio.'
+          ],
+          tags: ['Board & Committee Minutes', 'Decisions & Action Items', 'Spoken Hebrew Specialists', 'Human Editorial QA']
+        },
+        {
+          id: 'ai-translation',
+          icon: 'translation',
+          audience: 'For Enterprises, Public Agencies, Legal & Regulatory Teams',
+          title: 'AI-Assisted Document Translation with Expert Post-Editing',
+          desc:
+            'Designed for high-volume or time-critical documents across 40+ languages. We pair secure neural machine translation with comprehensive human post-editing by native subject-matter linguists—achieving publication-grade accuracy, natural fluency, and strict glossary consistency on accelerated schedules.',
+          deliverables: [
+            'Publication-ready translated documents reviewed line-by-line by a domain-specialist native editor.',
+            'Consistent organizational terminology enforced across multi-document tenders, reports, and manuals.',
+            'Preserved layout and formatting across Word, PDF, PowerPoint, spreadsheets, and technical specs.',
+            'Transparent guidance on when hybrid post-editing fits best vs. classic human or notarized translation.'
+          ],
+          tags: ['40+ Languages', 'Native Subject-Matter Editors', 'High-Volume Turnaround', 'Glossary Consistency']
+        },
+        {
+          id: 'ai-live',
+          icon: 'video',
+          audience: 'For Zoom / Teams Calls, Webinars, Delegations & Hybrid Events',
+          title: 'Live Multilingual Captions & Real-Time Video Translation',
+          desc:
+            'Enable seamless cross-border communication during Zoom and Microsoft Teams meetings, town halls, and international conferences. Participants follow live multilingual captions and real-time translation on screen—set up and supervised by AllText, with seamless escalation to human simultaneous interpreters when stakes demand it.',
+          deliverables: [
+            'Real-time multilingual on-screen captions and translation for virtual and hybrid sessions.',
+            'Pre-session setup and coordination by AllText without technical burden on your meeting hosts.',
+            'Optional post-session edited transcript and bilingual executive summary delivered promptly.',
+            'Ability to combine AI live captioning with certified human simultaneous or sign-language interpreters.'
+          ],
+          tags: ['Zoom & Microsoft Teams', 'Real-Time Multilingual Captions', 'Post-Session Summary', 'Managed Setup']
+        }
+      ],
+      comparison: {
+        eyebrow: 'Why Managed Hybrid?',
+        title: 'Raw Self-Service AI Tools vs. AllText’s Managed Hybrid Model',
+        lead: 'Generic AI tools save minutes up front but struggle with spoken Hebrew nuances, speaker overlaps, and strict data governance. AllText bridges the last mile:',
+        columns: [
+          'Evaluation Dimension',
+          'Generic Raw AI Tool',
+          'AllText Managed Hybrid',
+          'Traditional Manual-Only'
+        ],
+        rows: [
+          {
+            criterion: 'Spoken Hebrew, acronyms & multi-speaker accuracy',
+            rawAi: 'Inconsistent — frequent errors on Hebrew acronyms, names & overlapping speech',
+            hybrid: 'Verified accuracy — human editors resolve ambiguities and domain jargon',
+            manual: 'Verified accuracy — transcribed and edited manually from scratch'
+          },
+          {
+            criterion: 'Executive summaries, decisions & action items',
+            rawAi: 'Automated draft, but risks misattributing statements or missing nuance',
+            hybrid: 'Structured & cross-checked against the verified transcript in your template',
+            manual: 'Requires separate manual drafting hours after transcription completes'
+          },
+          {
+            criterion: 'Turnaround speed & cost on large volumes',
+            rawAi: 'Instant output, but shifts hours of internal proofreading onto your staff',
+            hybrid: 'Significantly faster & more economical — delivered ready for distribution',
+            manual: 'Longer turnaround and full manual labor cost per hour or word'
+          },
+          {
+            criterion: 'Confidentiality & enterprise data protection',
+            rawAi: 'Risk of sensitive recordings/files training external public models',
+            hybrid: 'Closed enterprise processing + NDA-bound specialists, zero public training',
+            manual: 'Controlled human workflow under binding confidentiality agreements'
+          }
+        ]
+      },
+      workflow: {
+        eyebrow: 'Frictionless Delivery',
+        title: 'How It Works — 4 Managed Steps with Zero Software Overhead',
+        lead: 'No SaaS subscriptions to manage and no internal onboarding required. Work directly with your dedicated AllText project manager:',
+        steps: [
+          {
+            step: 'Step 01',
+            title: 'Send Files or Schedule a Session',
+            text: 'Share your audio recording, source documents, or Zoom/Teams invite along with your target deadline and deliverable format.'
+          },
+          {
+            step: 'Step 02',
+            title: 'Secure Closed-Environment AI Run',
+            text: 'Our team runs domain-configured speech, summarization, or translation engines calibrated to your organization’s glossary.'
+          },
+          {
+            step: 'Step 03',
+            title: 'Human Specialist Editing & QA',
+            text: 'An experienced AllText transcriber or native translator verifies speaker labels, terminology, decisions, and stylistic clarity.'
+          },
+          {
+            step: 'Step 04',
+            title: 'Ready-to-Distribute Delivery',
+            text: 'Receive your formatted official protocol + executive summary or edited translation on schedule, backed by AllText accountability.'
+          }
+        ]
+      },
+      security: {
+        eyebrow: 'Governance, Confidentiality & Flexibility',
+        title: 'Engineered for Public-Sector, Legal, and Boardroom Standards',
+        cards: [
+          {
+            icon: 'lock',
+            title: 'Zero Public AI Model Training',
+            text: 'All processing runs strictly through private enterprise channels. Client recordings, minutes, and documents are never used to train external or public AI models.'
+          },
+          {
+            icon: 'scale',
+            title: 'Right-Sized Accuracy Tiers for Every Budget',
+            text: 'Choose rapid hybrid turnaround for board minutes, working sessions, and large document batches—or full certified human workflows for court evidence and notarized filings.'
+          },
+          {
+            icon: 'building',
+            title: 'Institutional Israeli Partner Since 2006',
+            text: 'Backed by AllText Advanced Office Services Ltd. (Reg. No. 514503713), a trusted language supplier to Israeli ministries, municipalities, courts, and global corporations.'
+          }
+        ]
+      },
+      faqTitle: 'Frequently Asked Questions — AllText AI Solutions',
+      faqLead: 'Clear answers on security, accuracy, and how our managed hybrid workflow operates:',
+      faqs: [
+        {
+          q: 'Do we need to purchase software licenses or train our team on a new platform?',
+          a: 'No. At this stage, AllText delivers these capabilities as a fully managed service. You simply send us your recording, document, or video-meeting link, and our team handles both the secure AI processing and the human editorial QA—delivering a finished, ready-to-use document.'
+        },
+        {
+          q: 'How do you protect confidential board recordings and sensitive documents?',
+          a: 'We operate exclusively within closed enterprise environments where data is contractually and technically excluded from training public AI models. Every AllText project manager, transcriber, and editor works under strict non-disclosure agreements (NDAs).'
+        },
+        {
+          q: 'When should we choose the Hybrid AI + Human model versus traditional manual service?',
+          a: 'The hybrid model is ideal for board and committee meetings, executive summaries, internal and corporate documentation, technical manuals, and high-volume translations where speed and cost efficiency matter alongside human verification. For evidentiary court transcripts requiring formal affidavits or translations requiring notarization, we recommend our dedicated certified human track.'
+        },
+        {
+          q: 'What is included in the Smart Meeting Summary deliverable?',
+          a: 'Alongside the verified full transcript with speaker identification, we can deliver a concise executive summary structured by agenda topic, formal decisions reached, and an action-item tracker with owners and timelines—formatted to match your organization’s protocol template.'
+        },
+        {
+          q: 'Can you support hybrid Zoom or Microsoft Teams meetings in multiple languages?',
+          a: 'Yes. We support live multilingual captions and real-time translation across 40+ languages for virtual and hybrid sessions, and can provide edited transcripts and translated summaries right after the meeting concludes.'
+        }
+      ],
+      bottomCta: {
+        title: 'Ready to Accelerate Protocols or High-Volume Translations Without Losing Accuracy?',
+        text: 'Tell us about your upcoming board sessions, documents, or multilingual video meetings for a tailored hybrid quote and turnaround schedule.'
+      }
     }
   }
 };

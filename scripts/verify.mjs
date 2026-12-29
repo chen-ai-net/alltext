@@ -22,8 +22,8 @@ function walkHtmlFiles(dir, acc = []) {
 const errors = [];
 const htmlFiles = walkHtmlFiles(DIST);
 
-if (htmlFiles.length !== 15) {
-  errors.push(`Expected 15 HTML files (7 HE + 7 EN + 404), found ${htmlFiles.length}`);
+if (htmlFiles.length !== 17) {
+  errors.push(`Expected 17 HTML files (8 HE + 8 EN + 404), found ${htmlFiles.length}`);
 }
 
 const titles = new Set();
@@ -224,6 +224,16 @@ if (homeRes.statusCode !== 200 || homeRes.headers['Content-Encoding'] !== 'gzip'
 const slashRedirect = await simulateRequest('/about');
 if (slashRedirect.statusCode !== 301 || slashRedirect.headers.Location !== '/about/') {
   errors.push('Server canonical trailing-slash 301 redirect failed');
+}
+
+const aiHeRes = await simulateRequest('/ai-solutions/');
+if (aiHeRes.statusCode !== 200 || !aiHeRes.body.toString('utf8').includes('ai-protocols')) {
+  errors.push('Server /ai-solutions/ Hebrew page check failed');
+}
+
+const aiEnRes = await simulateRequest('/en/ai-solutions/');
+if (aiEnRes.statusCode !== 200 || !aiEnRes.body.toString('utf8').includes('ai-protocols')) {
+  errors.push('Server /en/ai-solutions/ English page check failed');
 }
 
 const hebrewLegacy = await simulateRequest('/' + encodeURIComponent('שירותי-תרגום'));

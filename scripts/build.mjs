@@ -10,6 +10,7 @@ import {
   renderHomePage,
   renderAboutPage,
   renderServicesPage,
+  renderAiPage,
   renderClientsPage,
   renderContactPage,
   renderLegalPage,
@@ -66,6 +67,49 @@ function buildServicesSchemas(data, pagePath) {
   };
 
   return [offerCatalog, faqSchema];
+}
+
+function buildAiSchemas(data, pagePath) {
+  const orgId = `${SITE_ORIGIN}/#organization`;
+  const pageUrl = `${SITE_ORIGIN}${pagePath}`;
+  const aiPage = data.pages.ai;
+
+  const aiOfferCatalog = {
+    '@type': 'Service',
+    '@id': `${pageUrl}#ai-services`,
+    provider: { '@id': orgId },
+    name: aiPage.h1,
+    description: aiPage.metaDescription,
+    areaServed: ['IL', 'Worldwide'],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: data.lang === 'he' ? 'פתרונות AI ובקרה אנושית — AllText' : 'AllText Managed AI & Human-in-the-Loop Solutions',
+      itemListElement: aiPage.solutions.map((sol) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: sol.title,
+          description: sol.desc,
+          url: `${pageUrl}#${sol.id}`
+        }
+      }))
+    }
+  };
+
+  const faqSchema = {
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    mainEntity: aiPage.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.a
+      }
+    }))
+  };
+
+  return [aiOfferCatalog, faqSchema];
 }
 
 // Clean dist
@@ -135,6 +179,15 @@ const routePairs = [
     enOut: 'en/services/index.html',
     render: (d) => renderServicesPage(d),
     extraSchemas: (d, p) => buildServicesSchemas(d, p)
+  },
+  {
+    key: 'ai',
+    hePath: '/ai-solutions/',
+    enPath: '/en/ai-solutions/',
+    heOut: 'ai-solutions/index.html',
+    enOut: 'en/ai-solutions/index.html',
+    render: (d) => renderAiPage(d),
+    extraSchemas: (d, p) => buildAiSchemas(d, p)
   },
   {
     key: 'clients',
@@ -212,7 +265,7 @@ const notFoundHtml = renderLayout({
 writeDistFile('404.html', notFoundHtml);
 
 // Bilingual XML Sitemap with xhtml:link hreflang annotations
-const lastMod = '2026-12-27';
+const lastMod = '2026-12-29';
 const sitemapEntries = routePairs
   .flatMap((r) => [
     { loc: `${SITE_ORIGIN}${r.hePath}`, he: `${SITE_ORIGIN}${r.hePath}`, en: `${SITE_ORIGIN}${r.enPath}` },
@@ -293,11 +346,13 @@ const llmsTxt = `# AllText (אולטקסט שירותי משרד מתקדמים 
 3. **Recording, Transcription & Typing (הקלטה, תמלול והקלדה):** Audio recording, verbatim protocol transcription, and professional typing for courts, government committees, board meetings, and research interviews under strict NDA.
 4. **Subtitling, Dubbing & Video Accessibility (כתוביות, דיבוב והנגשת וידאו):** Multilingual video translation, frame-accurate timecoding (SRT/VTT or burned-in), accessible captions, and voice-over.
 5. **Accessibility, Sign Language & 24/7 Live Answering (הנגשה בשפת הסימנים ומענה אנושי):** Certified Israeli Sign Language interpreting for conference/event accessibility and 24/7 tailored live telephone answering services.
+6. **Managed Hybrid AI & Human-in-the-Loop Solutions (פתרונות AI ובקרה אנושית):** Closed-environment AI meeting transcription, protocol formatting, and executive decision/action-item summaries; AI-assisted high-volume document translation with native subject-matter human post-editing; and real-time multilingual captions/translation for Zoom, Microsoft Teams, and hybrid conferences.
 
 ## Canonical Pages (עברית — Hebrew)
 - [דף הבית](https://alltext.co.il/): סקירת החברה, נתונים מרכזיים ושירותים.
 - [אודות](https://alltext.co.il/about/): סיפור החברה מאז 2006, זכייה במכרזים ממשלתיים וערכי החברה.
 - [שירותים](https://alltext.co.il/services/): פירוט מלא של שירותי התרגום, המתורגמנות והתמלול ושאלות נפוצות.
+- [פתרונות AI](https://alltext.co.il/ai-solutions/): שירות היברידי מנוהל לתמלול וסיכום ישיבות ופרוטוקולים, תרגום מסמכים משולב AI ועריכת מומחה, ותרגום חי לשיחות וידאו וכנסים.
 - [לקוחות ופרויקטים](https://alltext.co.il/clients/): מגזרי לקוחות, דוגמאות פרויקטים ותיק ספק רשמי לבודקי מכרזים במגזר הציבורי.
 - [צור קשר](https://alltext.co.il/contact/): טלפון, וואטסאפ, דוא"ל וכתובת המשרד בתל אביב.
 - [הצהרת נגישות](https://alltext.co.il/accessibility/): עמידה בתקן הישראלי ת"י 5568 רמה AA.
@@ -307,6 +362,7 @@ const llmsTxt = `# AllText (אולטקסט שירותי משרד מתקדמים 
 - [Home](https://alltext.co.il/en/): Company overview, key figures, and service highlights for international clients.
 - [About](https://alltext.co.il/en/about/): History since 2006, Israeli public-sector track record, and core values.
 - [Services](https://alltext.co.il/en/services/): Detailed overview of Hebrew & multilingual translation, interpreting, transcription, and FAQs.
+- [AI Solutions](https://alltext.co.il/en/ai-solutions/): Managed hybrid AI + Human-in-the-Loop meeting transcription & executive summaries, expert-edited AI document translation, and live multilingual video captions.
 - [Clients & Projects](https://alltext.co.il/en/clients/): Client sectors, representative projects, and official vendor registration dossier (Reg. 514503713).
 - [Contact](https://alltext.co.il/en/contact/): Direct Tel Aviv office phone, WhatsApp, email, and address.
 - [Accessibility Statement](https://alltext.co.il/en/accessibility/): WCAG 2.1 AA / IS 5568 compliance details.

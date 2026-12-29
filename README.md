@@ -36,6 +36,6 @@ gcloud run deploy alltext-site \
 - `src/data/content-en.mjs` — כל הטקסטים המקבילים באנגלית.
 - `src/data/redirects.mjs` — טבלת הפניות 301 מכתובות האתר הישן של `alltext.co.il`.
 - `src/templates/layout.mjs` — מעטפת העמודים (Header, תפריט נגיש למקלדת, תפריט נגישות צף `Alt+A`, מעבר שפה, פאביקון, `Schema.org JSON-LD`, Footer וסרגל חיוג/וואטסאפ למובייל).
-- `src/templates/pages.mjs` — תבניות 7 העמודים + עמוד 404.
+- `src/templates/pages.mjs` — תבניות 8 העמודים + עמוד 404.
 - `src/assets/` — קובצי העיצוב (`styles.css`), האינטראקציה (`main.js`), הלוגו (`logo1.png`), הפאביקון והאיורים.
 - `dist/` — תוצר הבנייה הסטטי (כולל `sitemap.xml`, `robots.txt`, `llms.txt` ו-`assets/AllText-Company-Profile.pdf`).

@@ -43,6 +43,7 @@ function renderCtaBanner(data, title, text) {
 export function renderHomePage(data) {
   const p = data.pages.home;
   const servicesPath = data.lang === 'he' ? '/services/' : '/en/services/';
+  const aiPath = data.lang === 'he' ? '/ai-solutions/' : '/en/ai-solutions/';
   const clientsPath = data.lang === 'he' ? '/clients/' : '/en/clients/';
   const contactPath = data.lang === 'he' ? '/contact/' : '/en/contact/';
 
@@ -154,6 +155,24 @@ export function renderHomePage(data) {
           )
           .join('\n        ')}
       </div>
+
+      <!-- Managed Hybrid AI Callout Strip -->
+      <aside class="ai-callout" aria-label="${data.lang === 'he' ? 'פתרונות AI ובקרה אנושית' : 'Managed AI & Human QA Solutions'}">
+        <div class="ai-callout__main">
+          <div class="ai-callout__icon">${icons.ai}</div>
+          <div class="ai-callout__copy">
+            <span class="eyebrow eyebrow--compact">${escapeHtml(data.pages.ai.eyebrow)}</span>
+            <h3>${escapeHtml(data.lang === 'he' ? 'חדש: תמלול וסיכום ישיבות, תרגום מסמכים ותרגום חי בשילוב AI ובקרה אנושית' : 'New: Smart Meeting Summaries, Hybrid Document Translation & Live Captions')}</h3>
+            <p>${escapeHtml(data.lang === 'he' ? 'קיצור משמעותי בזמני אספקה ובעלויות בסביבה ארגונית סגורה — עם עריכה ואחריות מקצועית מלאה של צוות AllText.' : 'Accelerated turnaround and lower costs inside a closed enterprise workflow — verified and edited by AllText specialists.')}</p>
+          </div>
+        </div>
+        <div class="ai-callout__action">
+          <a class="btn btn--navy btn--sm" href="${aiPath}">
+            <span>${escapeHtml(data.lang === 'he' ? 'לעמוד פתרונות ה-AI' : 'Explore AI Solutions')}</span>
+            ${icons.arrowRight}
+          </a>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -347,6 +366,7 @@ export function renderAboutPage(data) {
 export function renderServicesPage(data) {
   const p = data.pages.services;
   const navLabel = data.nav.find((n) => n.key === 'services').label;
+  const aiPath = data.lang === 'he' ? '/ai-solutions/' : '/en/ai-solutions/';
   const contactPath = data.lang === 'he' ? '/contact/' : '/en/contact/';
 
   return `
@@ -394,6 +414,24 @@ export function renderServicesPage(data) {
       </article>`
         )
         .join('\n      ')}
+
+      <!-- Cross-Link to Managed Hybrid AI Solutions -->
+      <aside class="ai-callout" aria-label="${data.lang === 'he' ? 'פתרונות AI ובקרה אנושית' : 'Managed AI & Human QA Solutions'}">
+        <div class="ai-callout__main">
+          <div class="ai-callout__icon">${icons.ai}</div>
+          <div class="ai-callout__copy">
+            <span class="eyebrow eyebrow--compact">${escapeHtml(data.pages.ai.eyebrow)}</span>
+            <h3>${escapeHtml(data.lang === 'he' ? 'מחפשים קיצור זמני אספקה וסיכום ישיבות חכם? הכירו את פתרונות ה-AI המנוהלים של AllText' : 'Need Faster Turnaround or Automated Executive Minutes? Explore AllText Managed AI Solutions')}</h3>
+            <p>${escapeHtml(data.lang === 'he' ? 'תמלול וסיכום החלטות לישיבות ודירקטוריונים, תרגום מסמכים היברידי בעריכת מומחה ותרגום חי לשיחות וידאו — בסביבה ארגונית סגורה.' : 'Smart board minutes and action-item summaries, expert-edited AI document translation, and live multilingual captions inside a closed enterprise workflow.')}</p>
+          </div>
+        </div>
+        <div class="ai-callout__action">
+          <a class="btn btn--navy btn--sm" href="${aiPath}">
+            <span>${escapeHtml(data.lang === 'he' ? 'לעמוד פתרונות ה-AI' : 'Explore AI Solutions')}</span>
+            ${icons.arrowRight}
+          </a>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -423,6 +461,253 @@ export function renderServicesPage(data) {
   </section>
 
   ${renderCtaBanner(data, data.pages.home.bottomCta.title, data.pages.home.bottomCta.text)}
+`;
+}
+
+export function renderAiPage(data) {
+  const p = data.pages.ai;
+  const navLabel = data.nav.find((n) => n.key === 'ai').label;
+  const contactPath = data.lang === 'he' ? '/contact/' : '/en/contact/';
+
+  return `
+  <!-- 1. Editorial Split Hero + Managed 3-Stage Hybrid Architecture Stage -->
+  <section class="hero ai-hero">
+    <div class="container">
+      ${renderBreadcrumb(data, navLabel)}
+      <div class="hero__header">
+        <div class="hero__headline">
+          <span class="eyebrow">${icons.ai} <span>${escapeHtml(p.eyebrow)}</span></span>
+          <h1>
+            <span class="hero__h1-lead">${escapeHtml(p.h1Lead)}</span>
+            <span class="hero__h1-accent">${escapeHtml(p.h1Accent)}</span>
+          </h1>
+          <div class="hero__trust-note">
+            ${p.trustBadges
+              .map((t) => `<span class="hero__trust-item">${icons.check} ${escapeHtml(t)}</span>`)
+              .join('\n            ')}
+          </div>
+        </div>
+
+        <div class="hero__summary">
+          <p class="lead hero__lead">${escapeHtml(p.lead)}</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="${contactPath}">${escapeHtml(data.ui.contactCta)} ${icons.arrowRight}</a>
+            <a class="btn btn--whatsapp" href="${data.contact.whatsappHref}" target="_blank" rel="noopener noreferrer">${icons.whatsapp} <span>${escapeHtml(data.ui.whatsappCta)}</span></a>
+            <a class="btn btn--outline" href="${data.contact.phoneHref}">${icons.phone} <span class="ltr-text">${escapeHtml(data.contact.phoneDisplay)}</span></a>
+          </div>
+        </div>
+      </div>
+
+      <nav class="services-jump" aria-label="${data.lang === 'he' ? 'מעבר מהיר לפתרונות ה-AI' : 'Jump to AI solution'}">
+        ${p.solutions
+          .map(
+            (sol, idx) => `<a class="services-jump__pill" href="#${sol.id}">
+          <span class="services-jump__num" aria-hidden="true">${formatIndex(idx)}</span>
+          <span>${escapeHtml(sol.title)}</span>
+        </a>`
+          )
+          .join('\n        ')}
+      </nav>
+
+      <!-- Architectural 3-Stage Hybrid Engine Panel + Docked 4-Metric Bar -->
+      <div class="hero-stage">
+        <div class="hero-stage__card ai-pipeline-card">
+          <div class="ai-pipeline__header">
+            <span class="eyebrow eyebrow--compact">${escapeHtml(p.pipeline.eyebrow)}</span>
+            <h2>${escapeHtml(p.pipeline.title)}</h2>
+          </div>
+
+          <ol class="ai-pipeline__stages">
+            ${p.pipeline.stages
+              .map(
+                (st) => `<li class="ai-stage">
+              <div class="ai-stage__top">
+                <div class="card__icon card__icon--flush">${icons[st.icon]}</div>
+                <span class="ai-stage__step">${escapeHtml(st.step)}</span>
+              </div>
+              <h3>${escapeHtml(st.title)}</h3>
+              <p class="card__body-last">${escapeHtml(st.text)}</p>
+            </li>`
+              )
+              .join('\n            ')}
+          </ol>
+
+          <div class="hero-stats ai-pipeline__stats" aria-label="${data.lang === 'he' ? 'מדדי השירות ההיברידי' : 'Hybrid service metrics'}">
+            ${p.pipeline.stats
+              .map(
+                (s) => `<div class="stat-item">
+              <span class="stat-item__value">${escapeHtml(s.value)}</span>
+              <span class="stat-item__label">${escapeHtml(s.label)}</span>
+            </div>`
+              )
+              .join('\n            ')}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Three Core Managed AI Solutions (Editorial 2-Column Blocks + Deliverables Box) -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">${escapeHtml(p.solutionsSection.eyebrow)}</span>
+        <h2>${escapeHtml(p.solutionsSection.title)}</h2>
+        <p class="lead">${escapeHtml(p.solutionsSection.lead)}</p>
+      </div>
+
+      <div class="service-detail-list">
+        ${p.solutions
+          .map(
+            (sol, idx) => `<article id="${sol.id}" class="service-block ai-solution-block">
+          <div class="service-block__grid">
+            <div class="service-block__meta">
+              <div class="service-block__icon-row">
+                <div class="card__icon card__icon--flush">${icons[sol.icon]}</div>
+                <span class="card__num" aria-hidden="true">${formatIndex(idx)}</span>
+              </div>
+              <span class="ai-audience-pill">${escapeHtml(sol.audience)}</span>
+              <h3>${escapeHtml(sol.title)}</h3>
+              <ul class="service-block__tags ai-solution__tags" aria-label="${data.lang === 'he' ? 'יכולות מרכזיות' : 'Core capabilities'}">
+                ${sol.tags.map((tag) => `<li class="tag">${escapeHtml(tag)}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="service-block__content">
+              <p class="service-block__desc">${escapeHtml(sol.desc)}</p>
+              <div class="ai-deliverables">
+                <p class="ai-deliverables__label">${escapeHtml(p.solutionsSection.deliverablesLabel)}</p>
+                <ul class="ai-deliverables__list">
+                  ${sol.deliverables
+                    .map(
+                      (item) => `<li>
+                    <span class="ai-deliverables__check">${icons.check}</span>
+                    <span>${escapeHtml(item)}</span>
+                  </li>`
+                    )
+                    .join('\n                  ')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>`
+          )
+          .join('\n        ')}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Comparison Matrix: Raw AI vs. AllText Managed Hybrid vs. Manual-Only -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">${escapeHtml(p.comparison.eyebrow)}</span>
+        <h2>${escapeHtml(p.comparison.title)}</h2>
+        <p class="lead">${escapeHtml(p.comparison.lead)}</p>
+      </div>
+
+      <div class="comparison-wrap" role="region" aria-label="${escapeHtml(p.comparison.title)}" tabindex="0">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th scope="col">${escapeHtml(p.comparison.columns[0])}</th>
+              <th scope="col">${escapeHtml(p.comparison.columns[1])}</th>
+              <th scope="col" class="comparison-table__featured">${icons.ai} <span>${escapeHtml(p.comparison.columns[2])}</span></th>
+              <th scope="col">${escapeHtml(p.comparison.columns[3])}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${p.comparison.rows
+              .map(
+                (row) => `<tr>
+              <th scope="row">${escapeHtml(row.criterion)}</th>
+              <td>${escapeHtml(row.rawAi)}</td>
+              <td class="comparison-table__featured">${icons.check} <span>${escapeHtml(row.hybrid)}</span></td>
+              <td>${escapeHtml(row.manual)}</td>
+            </tr>`
+              )
+              .join('\n            ')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 4-Step End-to-End Managed Workflow -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">${escapeHtml(p.workflow.eyebrow)}</span>
+        <h2>${escapeHtml(p.workflow.title)}</h2>
+        <p class="lead">${escapeHtml(p.workflow.lead)}</p>
+      </div>
+
+      <ol class="timeline">
+        ${p.workflow.steps
+          .map(
+            (st) => `<li class="timeline__item">
+          <span class="timeline__year">${escapeHtml(st.step)}</span>
+          <h3>${escapeHtml(st.title)}</h3>
+          <p class="card__body-last">${escapeHtml(st.text)}</p>
+        </li>`
+          )
+          .join('\n        ')}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Enterprise Confidentiality, Governance & Accuracy Tiers -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">${escapeHtml(p.security.eyebrow)}</span>
+        <h2>${escapeHtml(p.security.title)}</h2>
+      </div>
+
+      <div class="grid-3">
+        ${p.security.cards
+          .map(
+            (card, idx) => `<article class="card">
+          <div class="card__top">
+            <div class="card__icon">${icons[card.icon]}</div>
+            <span class="card__num" aria-hidden="true">${formatIndex(idx)}</span>
+          </div>
+          <h3>${escapeHtml(card.title)}</h3>
+          <p class="card__body-last">${escapeHtml(card.text)}</p>
+        </article>`
+          )
+          .join('\n        ')}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Sticky 2-Column FAQ Split -->
+  <section class="section">
+    <div class="container faq-layout">
+      <div class="faq-layout__intro">
+        <span class="eyebrow">FAQ</span>
+        <h2>${escapeHtml(p.faqTitle)}</h2>
+        <p class="lead">${escapeHtml(p.faqLead)}</p>
+        <a class="btn btn--primary" href="${contactPath}">${escapeHtml(data.ui.contactCta)} ${icons.arrowRight}</a>
+      </div>
+
+      <div class="faq-list">
+        ${p.faqs
+          .map(
+            (faq, idx) => `<details class="faq-item"${idx === 0 ? ' open' : ''}>
+          <summary>${escapeHtml(faq.q)}</summary>
+          <div class="faq-item__answer">
+            <p>${escapeHtml(faq.a)}</p>
+          </div>
+        </details>`
+          )
+          .join('\n        ')}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Direct Quote CTA -->
+  ${renderCtaBanner(data, p.bottomCta.title, p.bottomCta.text)}
 `;
 }
 
