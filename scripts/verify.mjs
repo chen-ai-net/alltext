@@ -179,6 +179,20 @@ for (const art of requiredArtifacts) {
   }
 }
 
+// 9.5 Verify CloudPanel NGINX artifacts
+const cloudpanelConfPath = path.resolve(__dirname, '..', 'cloudpanel', 'nginx-alltext.conf');
+if (!fs.existsSync(cloudpanelConfPath)) {
+  errors.push('Missing cloudpanel/nginx-alltext.conf');
+} else {
+  const nginxConf = fs.readFileSync(cloudpanelConfPath, 'utf8');
+  if (
+    !nginxConf.includes('error_page 404 /404.html;') ||
+    !nginxConf.includes('location = "/שירותי-תרגום" { return 301 "/services/#translation-editing"; }')
+  ) {
+    errors.push('cloudpanel/nginx-alltext.conf is missing custom 404 or Hebrew 301 redirect rules');
+  }
+}
+
 const stylesCss = fs.readFileSync(path.join(DIST, 'assets', 'styles.css'), 'utf8');
 if (!stylesCss.includes('.btn.header-cta-desktop') || !stylesCss.includes('safe-area-inset-bottom')) {
   errors.push('Mobile CSS safeguards (.btn.header-cta-desktop / safe-area-inset-bottom) missing in styles.css');
